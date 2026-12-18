@@ -1,0 +1,14 @@
+{
+  "title": "엘리베이터 점검일",
+  "episode": 121,
+  "seconds": 22,
+  "studioVersion": 10,
+  "seed": 121,
+  "lines": [
+    {"who": "모찌", "text": "헉헉… 엘리베이터/점검 중이라고?!", "emotion": "당황", "set": "atrium_day", "action": "run"},
+    {"who": "모찌", "text": "(12층까지…/계단으로…)", "emotion": "절망", "inner": true},
+    {"who": "모찌", "text": "(도착… 다리가/내 다리가 아니야.)", "emotion": "야근 피로", "inner": true, "set": "office_day", "action": "drink"},
+    {"who": "모찌", "text": "(띠링… 팀장님 문자?)", "emotion": "기대", "inner": true, "action": {"type": "phone", "message": "오늘 전원 재택이에요~"}},
+    {"who": "모찌", "text": "오늘… 재택이었어요?!", "emotion": "놀람"}
+  ]
+}

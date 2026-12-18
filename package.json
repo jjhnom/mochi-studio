@@ -1,0 +1,12 @@
+{
+  "name": "shortsgpt",
+  "private": true,
+  "version": "8.2.0",
+  "scripts": {
+    "test": "npm --prefix engine test && node tools/verify.cjs",
+    "build": "npm --prefix engine run build",
+    "gallery": "node tools/gallery.cjs",
+    "cut-editor": "node tools/cut-editor.cjs",
+    "locations": "node engine/production/locations.cjs"
+  }
+}

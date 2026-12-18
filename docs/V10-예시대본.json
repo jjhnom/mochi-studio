@@ -1,0 +1,15 @@
+{
+  "title": "칭찬 한 잔",
+  "episode": 100,
+  "seconds": 20,
+  "studioVersion": 10,
+  "seed": 10,
+  "lines": [
+    {"who": "부장", "text": "모찌 씨, 오늘 발표/정말 잘했어요.", "emotion": "행복", "set": "office_day"},
+    {"who": "모찌", "text": "정말요? 너무 떨려서/혼났는데요.", "emotion": "당황"},
+    {"who": "부장", "text": "커피 사 줄게요./잠깐 걸을까요?", "emotion": "기대"},
+    {"who": "모찌", "text": "칭찬에 커피까지…/오늘 운수 좋은 날!", "emotion": "행복", "inner": true, "set": "maple_walk", "action": "drink"},
+    {"who": "부장", "text": "그래서 말인데,/내일 발표도 부탁해요!", "emotion": "폭소"},
+    {"who": "모찌", "text": "네…? 내일도요?", "emotion": "절망"}
+  ]
+}

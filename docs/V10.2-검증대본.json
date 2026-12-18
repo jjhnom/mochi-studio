@@ -1,0 +1,89 @@
+{
+  "studioVersion": 10,
+  "episode": 102,
+  "title": "오늘은 내가 쏜다",
+  "seconds": 29,
+  "seed": 102,
+  "lines": [
+    {
+      "who": "모찌",
+      "text": "마지막 한 줄만 더…",
+      "inner": true,
+      "emotion": "기대",
+      "set": "office_day",
+      "action": {
+        "type": "typing",
+        "count": 8
+      }
+    },
+    {
+      "who": "모찌",
+      "text": "전송 완료!",
+      "inner": true,
+      "emotion": "행복",
+      "action": {
+        "type": "mouse",
+        "count": 1
+      }
+    },
+    {
+      "who": "모찌",
+      "text": "엘리베이터, 잠깐만!",
+      "set": "corridor",
+      "emotion": "당황",
+      "action": [
+        {
+          "type": "run",
+          "carry": "backpack"
+        },
+        {
+          "type": "hop"
+        },
+        {
+          "type": "brake"
+        }
+      ]
+    },
+    {
+      "who": "부장",
+      "text": "모찌 씨, 잠깐만요.",
+      "with": "모찌",
+      "newScene": true,
+      "emotion": "기대"
+    },
+    {
+      "who": "부장",
+      "text": "오늘 고생했어요. 이거 가져가요.",
+      "with": "모찌",
+      "emotion": "행복",
+      "action": {
+        "type": "handoff",
+        "partner": "모찌",
+        "prop": "chicken_bag"
+      }
+    },
+    {
+      "who": "모찌",
+      "text": "우와… 감사합니다!",
+      "emotion": "행복",
+      "with": "부장"
+    },
+    {
+      "who": "모찌",
+      "text": "집에서 먹는 첫 입이 최고지.",
+      "set": "home_office",
+      "inner": true,
+      "emotion": "행복",
+      "action": {
+        "type": "eat",
+        "food": "drumstick",
+        "hand": "right"
+      }
+    },
+    {
+      "who": "모찌",
+      "text": "내일도… 칼퇴할까?",
+      "emotion": "기대"
+    }
+  ]
+}

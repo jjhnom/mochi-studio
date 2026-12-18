@@ -1,0 +1,211 @@
+{
+  "title": "내로남불 박 과장",
+  "episode": 12,
+  "seconds": 60,
+  "studioVersion": 10,
+  "seed": 1212,
+  "weightShift": true,
+  "secondaryMotion": "follow",
+  "speechTiming": true,
+  "handGestures": true,
+  "bodyPosture": true,
+  "furLight": true,
+  "lines": [
+    {
+      "who": "박 과장",
+      "text": "ㅋㅋㅋ 아, 이거 진짜 웃기네.",
+      "emotion": "폭소",
+      "gap": 2.55,
+      "set": "office_day",
+      "spoken": "하하하! 아, 이거 진짜 웃기네.",
+      "action": "phone",
+      "framing": "knee",
+      "speed": 1
+    },
+    {
+      "who": "부장",
+      "text": "박 과장, 보고서는?",
+      "emotion": "부장님 등장",
+      "gap": 0.46,
+      "framing": "bust",
+      "speed": 0.95
+    },
+    {
+      "who": "박 과장",
+      "text": "네! 작성 중입니다.",
+      "emotion": "당황",
+      "gap": 0.18,
+      "framing": "bust",
+      "speed": 1.05
+    },
+    {
+      "who": "박 과장",
+      "text": "아니, 이게 또 떨어진다고?",
+      "emotion": "짜증",
+      "gap": 0.55,
+      "newScene": true,
+      "camera": false,
+      "gesture": "none",
+      "speed": 0.92,
+      "lead": 0.53
+    },
+    {
+      "who": "박 과장",
+      "text": "어이, 잠깐.",
+      "emotion": "짜증",
+      "gap": 3.13,
+      "lead": 3.04,
+      "newScene": true,
+      "with": "단비",
+      "action": {
+        "type": "phone",
+        "who": "단비"
+      },
+      "framing": "pair",
+      "speed": 0.88
+    },
+    {
+      "who": "박 과장",
+      "text": "지금 근무 시간이잖아./회사에 놀러 왔어?",
+      "emotion": "짜증",
+      "gap": 0.56,
+      "framing": "low",
+      "gesture": [
+        "턱 들기",
+        "고개 기울이기"
+      ],
+      "speed": 0.95,
+      "reaction": false
+    },
+    {
+      "who": "박 과장",
+      "text": "기본적인 근무 태도가/있어야지.",
+      "emotion": "짜증",
+      "gap": 0.55,
+      "framing": "bust",
+      "gesture": "가리키기",
+      "speed": 0.94
+    },
+    {
+      "who": "단비",
+      "text": "죄송합니다…",
+      "emotion": "직장인 현타",
+      "gap": 0.55,
+      "gesture": "끄덕임",
+      "framing": "high",
+      "speed": 0.86
+    },
+    {
+      "who": "박 과장",
+      "text": "자, 아까 하던 거/마저 해야지.",
+      "emotion": "행복",
+      "gap": 0.57,
+      "newScene": true,
+      "camera": false,
+      "gesture": "none",
+      "speed": 0.88,
+      "spoken": "자, 아까 하던 거, 마저 해야지.",
+      "lead": 0.55,
+      "take": 1
+    },
+    {
+      "who": "박 과장",
+      "text": "가자! 가자! 그렇지!",
+      "emotion": "행복",
+      "gap": 0.54,
+      "camera": false,
+      "gesture": "none",
+      "speed": 0.94
+    },
+    {
+      "who": "상무",
+      "text": "박 과장.",
+      "emotion": "짜증",
+      "gap": 3.76,
+      "newScene": true,
+      "framing": "bust",
+      "with": "박 과장",
+      "speed": 0.84,
+      "lead": 0.54,
+      "gesture": "none"
+    },
+    {
+      "who": "박 과장",
+      "text": "아… 상무님.",
+      "emotion": "당황",
+      "gap": 0.55,
+      "framing": "portrait",
+      "speed": 0.82
+    },
+    {
+      "who": "상무",
+      "text": "지금 근무 시간이잖아./회사에 놀러 왔어?",
+      "emotion": "짜증",
+      "gap": 0.52,
+      "framing": "low",
+      "gesture": [
+        "숙여 보기",
+        "고개 기울이기"
+      ],
+      "speed": 0.95,
+      "reaction": false
+    },
+    {
+      "who": "상무",
+      "text": "기본적인 근무 태도가/있어야지.",
+      "emotion": "짜증",
+      "gap": 0.53,
+      "framing": "bust",
+      "gesture": "가리키기",
+      "speed": 0.94
+    },
+    {
+      "who": "박 과장",
+      "text": "죄송합니다…",
+      "emotion": "절망",
+      "gap": 0.55,
+      "framing": "high",
+      "gesture": "끄덕임",
+      "speed": 0.85
+    },
+    {
+      "who": "부장",
+      "text": "박 과장, 보고서는?",
+      "emotion": "부장님 등장",
+      "gap": 0.57,
+      "set": "office_dusk",
+      "clock": "17:59",
+      "framing": "pair",
+      "with": "박 과장",
+      "speed": 0.95,
+      "lead": 0.52
+    },
+    {
+      "who": "박 과장",
+      "text": "아… 아직…",
+      "emotion": "당황",
+      "gap": 0.43,
+      "framing": "bust",
+      "speed": 0.84
+    },
+    {
+      "who": "부장",
+      "text": "끝내고 가.",
+      "emotion": "직장인 현타",
+      "gap": 0.49,
+      "framing": "portrait",
+      "speed": 0.89
+    },
+    {
+      "who": "박 과장",
+      "text": "하… 나만 맨날 야근이야.",
+      "emotion": "직장인 현타",
+      "gap": 0.57,
+      "set": "office_night",
+      "gesture": "none",
+      "camera": false,
+      "speed": 0.89,
+      "lead": 0.54
+    }
+  ]
+}

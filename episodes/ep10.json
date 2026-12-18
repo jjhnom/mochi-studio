@@ -1,0 +1,173 @@
+{
+  "title": "오늘은 꼭 퇴근한다",
+  "episode": 10,
+  "seconds": 55,
+  "studioVersion": 10,
+  "weightShift": true,
+  "seed": 1010,
+  "lines": [
+    {
+      "who": "모찌",
+      "text": "(오늘만큼은…/꼭 정시 퇴근!)",
+      "emotion": "당황",
+      "feeling": "불안",
+      "inner": true,
+      "set": "office_day",
+      "film": {
+        "preset": "sunset"
+      },
+      "gap": 1.9
+    },
+    {
+      "who": "콩이",
+      "text": "목표물 이동합니다!/작전 개시!",
+      "emotion": "기대",
+      "set": "pantry",
+      "gap": 0.32,
+      "take": 2
+    },
+    {
+      "who": "부장",
+      "text": "김 대리 어디 있나~",
+      "emotion": "행복",
+      "set": "copy_room",
+      "gap": 0.55,
+      "speed": 0.92
+    },
+    {
+      "who": "단비",
+      "text": "부장님, 잠깐만요./퇴근 시간인데 어디 가세요?",
+      "emotion": "기대",
+      "gap": 0.44,
+      "speed": 1.09
+    },
+    {
+      "who": "박 과장",
+      "text": "그 서류,/제가 하겠습니다~",
+      "emotion": "행복",
+      "set": "copy_room",
+      "newScene": true,
+      "gap": 0.48,
+      "speed": 1.04
+    },
+    {
+      "who": "부장",
+      "text": "오, 그래요?/그럼 부탁해요.",
+      "emotion": "행복",
+      "action": {
+        "type": "handoff",
+        "to": "박 과장",
+        "prop": "papers",
+        "shoulderSweep": 16
+      },
+      "gap": 0.56,
+      "speed": 0.91
+    },
+    {
+      "who": "박 과장",
+      "text": "(……월요일에.)",
+      "emotion": "행복",
+      "inner": true,
+      "gap": 0.56,
+      "speed": 0.78,
+      "take": 2
+    },
+    {
+      "who": "콩이",
+      "text": "대리님!/지금이에요!",
+      "emotion": "놀람",
+      "set": "office_day",
+      "newScene": true,
+      "gap": 0.55
+    },
+    {
+      "who": "모찌",
+      "text": "(조금만 더…!)",
+      "emotion": "당황",
+      "inner": true,
+      "set": "atrium_day",
+      "action": "run",
+      "gap": 1.92,
+      "lead": 1.78
+    },
+    {
+      "who": "모찌",
+      "text": "(상무님이다…/끝났다…)",
+      "emotion": "절망",
+      "inner": true,
+      "gap": 0.49,
+      "take": 1
+    },
+    {
+      "who": "상무",
+      "text": "뭐 해요?/얼른 가요, 퇴근해야지.",
+      "emotion": "행복",
+      "gap": 0.52
+    },
+    {
+      "who": "부장",
+      "text": "김 대리~/잠깐만!",
+      "emotion": "당황",
+      "set": "atrium_day",
+      "newScene": true,
+      "action": "run",
+      "gap": 2.18,
+      "lead": 2.04
+    },
+    {
+      "who": "부장",
+      "text": "지난번에 나 때문에/치킨 못 먹었다며.",
+      "emotion": "행복",
+      "action": {
+        "type": "handoff",
+        "to": "모찌",
+        "prop": "chicken_bag"
+      },
+      "gap": 0.55
+    },
+    {
+      "who": "모찌",
+      "text": "부장님…",
+      "emotion": "행복",
+      "feeling": "감동",
+      "gap": 0.52,
+      "speed": 0.78,
+      "lead": 0.7
+    },
+    {
+      "who": "모찌",
+      "text": "(아… 행복하다.)",
+      "emotion": "행복",
+      "inner": true,
+      "set": "corner_store",
+      "action": "eat",
+      "gap": 0.55,
+      "speed": 0.74,
+      "spoken": "아…… 행복하다.",
+      "lead": 0.49,
+      "take": 2
+    },
+    {
+      "who": "모찌",
+      "text": "(부장님 문자?/'월요일에 일찍 좀 나오게ㅎㅎ')",
+      "emotion": "놀람",
+      "inner": true,
+      "action": "phone",
+      "gap": 0.55,
+      "speed": 1.03,
+      "spoken": "부장님 문자? 월요일에 일찍 좀 나오게.",
+      "notify": "곰 부장/월요일에 일찍 좀 나오게ㅎㅎ",
+      "lead": 0,
+      "take": 2
+    },
+    {
+      "who": "모찌",
+      "text": "……월요일의 내가/알아서 하겠지.",
+      "gap": 0.55,
+      "emotion": "야근 피로",
+      "lead": 0.06
+    }
+  ],
+  "score": "mission",
+  "thanks": "열 번째 이야기까지/함께해 주셔서 고마워요!"
+}

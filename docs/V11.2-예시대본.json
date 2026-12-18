@@ -1,0 +1,62 @@
+{
+  "title": "보너스 봉투",
+  "episode": 102,
+  "seconds": 22,
+  "studioVersion": 10,
+  "seed": 12,
+  "lines": [
+    {
+      "who": "모찌",
+      "text": "헉헉… 안 늦었죠?!",
+      "emotion": "당황",
+      "set": "atrium_day",
+      "action": "run"
+    },
+    {
+      "who": "부장",
+      "text": "딱 맞췄네요./이거 받아요.",
+      "emotion": "행복",
+      "action": {
+        "type": "handoff",
+        "to": "모찌",
+        "prop": "papers"
+      }
+    },
+    {
+      "who": "모찌",
+      "text": "이게 뭐예요?",
+      "emotion": "기대"
+    },
+    {
+      "who": "부장",
+      "text": "이번 달/보너스예요!",
+      "emotion": "폭소"
+    },
+    {
+      "who": "모찌",
+      "text": "보너스요?/진짜요?",
+      "emotion": "놀람"
+    },
+    {
+      "who": "부장",
+      "text": "그럼요. 이번 달/정말 고생 많았어요.",
+      "emotion": "행복"
+    },
+    {
+      "who": "모찌",
+      "text": "오늘 저녁은 치킨!/그 전에… 딱 한입만!",
+      "emotion": "행복",
+      "inner": true,
+      "set": "pantry",
+      "action": "eat"
+    },
+    {
+      "who": "모찌",
+      "text": "음~ 바삭바삭!",
+      "emotion": "행복"
+    }
+  ],
+  "weightShift": true,
+  "secondaryMotion": true,
+  "gazeActing": true
+}

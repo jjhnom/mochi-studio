@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),{score,summarize}=require('./gaze-review.cjs')
+const normal={target:'bear',state:'steady',goal:[0,0,3],aim:[0,0,3],eyes:[{origin:[-.1,0,0],direction:[0,0,1],centreVisible:true},{origin:[.1,0,0],direction:[0,0,1],centreVisible:true}],candidates:[{who:'bear',point:[0,0,3]},{who:'fox',point:[2,0,0]}]}
+assert.ok(score(normal).pass)
+const inverted=structuredClone(normal);inverted.eyes.forEach(e=>e.direction=[0,0,-1])
+assert.ok(score(inverted).error>170&&!score(inverted).pass,'reversed look must fail')
+const wrong=structuredClone(normal);wrong.eyes.forEach(e=>e.direction=[1,0,0])
+assert.equal(score(wrong).wrongActor,'fox')
+assert.equal(score({...normal,state:'closed'}).pass,false)
+assert.equal(score({...normal,state:'blink-transition'}).pass,false)
+assert.equal(score({...normal,state:'intentional'}).pass,false)
+assert.equal(score({...normal,pupilClipped:true}).pass,false)
+assert.equal(score({...normal,goal:null}).measured,false)
+const records={0:{look:{mochi:{gaze:wrong}}},1:{look:{mochi:{gaze:wrong}}},2:{look:{mochi:{gaze:{...wrong,state:'transition'}}}}}
+const a=summarize(records)
+assert.equal(a.wrongActorSegments[0].frames,2);assert.equal(a.transitionWrong[0].frames,1)
+console.log('PASS V11.2 measured gaze, reverse/wrong actor negative controls and status separation')

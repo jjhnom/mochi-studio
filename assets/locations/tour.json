@@ -1,0 +1,441 @@
+{
+  "design": "v4",
+  "cinema": true,
+  "motion": "spring",
+  "seed": 812,
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "shots": [
+    {
+      "id": "office_day",
+      "set": "office_day",
+      "start": 0,
+      "dur": 2,
+      "camera": {
+        "keys": [
+          [
+            0,
+            {
+              "height": 1.86,
+              "eyeY": 2.13,
+              "dist": 12.4,
+              "x": -0.22,
+              "focusZ": 0.68,
+              "aperture": 0.23,
+              "exposure": 1.04
+            }
+          ],
+          [
+            2,
+            {
+              "dist": 10.2,
+              "x": 0.22
+            }
+          ]
+        ]
+      },
+      "actors": [
+        {
+          "who": "mochi",
+          "keys": [
+            [
+              0,
+              {
+                "x": 0,
+                "z": 0,
+                "mood": 0.57,
+                "pose": "stand",
+                "turn": -12,
+                "lookUp": 0.14,
+                "gaze": -0.42
+              }
+            ],
+            [
+              1,
+              {
+                "turn": 0,
+                "tilt": 2,
+                "gaze": 0
+              }
+            ],
+            [
+              2,
+              {
+                "turn": 12,
+                "gaze": 0.51
+              }
+            ]
+          ]
+        }
+      ],
+      "texts": [
+        {
+          "style": "caption",
+          "t0": 0,
+          "t1": 2,
+          "text": "햇살 사무실"
+        }
+      ]
+    },
+    {
+      "id": "meeting_rain",
+      "set": "meeting_rain",
+      "start": 2,
+      "dur": 2,
+      "camera": {
+        "keys": [
+          [
+            0,
+            {
+              "height": 1.86,
+              "eyeY": 2.13,
+              "dist": 12.4,
+              "x": -0.22,
+              "focusZ": 0.68,
+              "aperture": 0.23,
+              "exposure": 1.04
+            }
+          ],
+          [
+            2,
+            {
+              "dist": 10.2,
+              "x": 0.22
+            }
+          ]
+        ]
+      },
+      "actors": [
+        {
+          "who": "mochi",
+          "keys": [
+            [
+              0,
+              {
+                "x": 0,
+                "z": 0,
+                "mood": 0.57,
+                "pose": "stand",
+                "turn": -12,
+                "lookUp": 0.14,
+                "gaze": -0.42
+              }
+            ],
+            [
+              1,
+              {
+                "turn": 0,
+                "tilt": 2,
+                "gaze": 0
+              }
+            ],
+            [
+              2,
+              {
+                "turn": 12,
+                "gaze": 0.51
+              }
+            ]
+          ]
+        }
+      ],
+      "texts": [
+        {
+          "style": "caption",
+          "t0": 0,
+          "t1": 2,
+          "text": "비 오는 회의실"
+        }
+      ]
+    },
+    {
+      "id": "pantry",
+      "set": "pantry",
+      "start": 4,
+      "dur": 2,
+      "camera": {
+        "keys": [
+          [
+            0,
+            {
+              "height": 1.86,
+              "eyeY": 2.13,
+              "dist": 12.4,
+              "x": -0.22,
+              "focusZ": 0.68,
+              "aperture": 0.23,
+              "exposure": 1.04
+            }
+          ],
+          [
+            2,
+            {
+              "dist": 10.2,
+              "x": 0.22
+            }
+          ]
+        ]
+      },
+      "actors": [
+        {
+          "who": "mochi",
+          "keys": [
+            [
+              0,
+              {
+                "x": 0,
+                "z": 0,
+                "mood": 0.57,
+                "pose": "stand",
+                "turn": -12,
+                "lookUp": 0.14,
+                "gaze": -0.42
+              }
+            ],
+            [
+              1,
+              {
+                "turn": 0,
+                "tilt": 2,
+                "gaze": 0
+              }
+            ],
+            [
+              2,
+              {
+                "turn": 12,
+                "gaze": 0.51
+              }
+            ]
+          ]
+        }
+      ],
+      "texts": [
+        {
+          "style": "caption",
+          "t0": 0,
+          "t1": 2,
+          "text": "사내 탕비실"
+        }
+      ]
+    },
+    {
+      "id": "copy_room",
+      "set": "copy_room",
+      "start": 6,
+      "dur": 2,
+      "camera": {
+        "keys": [
+          [
+            0,
+            {
+              "height": 1.86,
+              "eyeY": 2.13,
+              "dist": 12.4,
+              "x": -0.22,
+              "focusZ": 0.68,
+              "aperture": 0.23,
+              "exposure": 1.04
+            }
+          ],
+          [
+            2,
+            {
+              "dist": 10.2,
+              "x": 0.22
+            }
+          ]
+        ]
+      },
+      "actors": [
+        {
+          "who": "mochi",
+          "keys": [
+            [
+              0,
+              {
+                "x": 0,
+                "z": 0,
+                "mood": 0.57,
+                "pose": "stand",
+                "turn": -12,
+                "lookUp": 0.14,
+                "gaze": -0.42
+              }
+            ],
+            [
+              1,
+              {
+                "turn": 0,
+                "tilt": 2,
+                "gaze": 0
+              }
+            ],
+            [
+              2,
+              {
+                "turn": 12,
+                "gaze": 0.51
+              }
+            ]
+          ]
+        }
+      ],
+      "texts": [
+        {
+          "style": "caption",
+          "t0": 0,
+          "t1": 2,
+          "text": "복사실"
+        }
+      ]
+    },
+    {
+      "id": "rooftop_night",
+      "set": "rooftop_night",
+      "start": 8,
+      "dur": 2,
+      "camera": {
+        "keys": [
+          [
+            0,
+            {
+              "height": 1.86,
+              "eyeY": 2.13,
+              "dist": 12.4,
+              "x": -0.22,
+              "focusZ": 0.68,
+              "aperture": 0.23,
+              "exposure": 1.04
+            }
+          ],
+          [
+            2,
+            {
+              "dist": 10.2,
+              "x": 0.22
+            }
+          ]
+        ]
+      },
+      "actors": [
+        {
+          "who": "mochi",
+          "keys": [
+            [
+              0,
+              {
+                "x": 0,
+                "z": 0,
+                "mood": 0.57,
+                "pose": "stand",
+                "turn": -12,
+                "lookUp": 0.14,
+                "gaze": -0.42
+              }
+            ],
+            [
+              1,
+              {
+                "turn": 0,
+                "tilt": 2,
+                "gaze": 0
+              }
+            ],
+            [
+              2,
+              {
+                "turn": 12,
+                "gaze": 0.51
+              }
+            ]
+          ]
+        }
+      ],
+      "texts": [
+        {
+          "style": "caption",
+          "t0": 0,
+          "t1": 2,
+          "text": "야경 옥상"
+        }
+      ]
+    },
+    {
+      "id": "corner_store",
+      "set": "corner_store",
+      "start": 10,
+      "dur": 2,
+      "camera": {
+        "keys": [
+          [
+            0,
+            {
+              "height": 1.86,
+              "eyeY": 2.13,
+              "dist": 12.4,
+              "x": -0.22,
+              "focusZ": 0.68,
+              "aperture": 0.23,
+              "exposure": 1.04
+            }
+          ],
+          [
+            2,
+            {
+              "dist": 10.2,
+              "x": 0.22
+            }
+          ]
+        ]
+      },
+      "actors": [
+        {
+          "who": "mochi",
+          "keys": [
+            [
+              0,
+              {
+                "x": 0,
+                "z": 0,
+                "mood": 0.57,
+                "pose": "stand",
+                "turn": -12,
+                "lookUp": 0.14,
+                "gaze": -0.42
+              }
+            ],
+            [
+              1,
+              {
+                "turn": 0,
+                "tilt": 2,
+                "gaze": 0
+              }
+            ],
+            [
+              2,
+              {
+                "turn": 12,
+                "gaze": 0.51
+              }
+            ]
+          ]
+        }
+      ],
+      "texts": [
+        {
+          "style": "caption",
+          "t0": 0,
+          "t1": 2,
+          "text": "동네 편의점"
+        }
+      ]
+    }
+  ],
+  "voices": [],
+  "sfx": []
+}

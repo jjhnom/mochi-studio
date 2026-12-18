@@ -1,0 +1,23 @@
+{
+  "name": "mochi-studio",
+  "version": "8.2.0",
+  "main": "app.js",
+  "scripts": {
+    "test": "node build.cjs && node episode.test.cjs && node cast.test.cjs && node test.cjs && node korean.test.cjs && node production/test.cjs && node animation/locomotion.test.cjs && node animation/weight.test.cjs && node interaction/plan.test.cjs && node interaction/prop-camera.test.cjs && node location-staging.test.cjs && node animation/emotion.test.cjs && node animation/director.test.cjs && node interaction/workstation.test.cjs && node interaction/daily.test.cjs && node interaction/action-transition.test.cjs && node animation/acting.test.cjs && node animation/fabric.test.cjs && node animation/secondary.test.cjs && node animation/attention.test.cjs && node animation/posture.test.cjs && node animation/natural.test.cjs && node production/hands.test.cjs && node animation/gaze-review.test.cjs && node animation/weather.test.cjs && node animation/film.test.cjs && node lighting.test.cjs && node production/studio10.test.cjs && node production/moments.test.cjs && node production/auto12.test.cjs && node production/v121.test.cjs && node interaction/drawn.test.cjs && node production/arm-review.test.cjs && node production/v121-seek.test.cjs && node production/outdir.test.cjs",
+    "build": "node build.cjs",
+    "locations": "node production/locations.cjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "Mochi Studio",
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "esbuild": "^0.28.2",
+    "mp4-muxer": "^5.2.2",
+    "playwright-core": "^1.66.0",
+    "three": "^0.187.0",
+    "webm-muxer": "^5.1.4"
+  },
+  "private": true
+}

@@ -1,0 +1,56 @@
+{
+  "title": "대리의 뜻",
+  "episode": 2,
+  "seconds": 35,
+  "lines": [
+    {
+      "who": "모찌",
+      "text": "부장님, 다음 주 월요일에/연차 써도 될까요?",
+      "emotion": "기대",
+      "inner": false
+    },
+    {
+      "who": "모찌",
+      "text": "드디어 나도/{월요병} 탈출이다!",
+      "emotion": "행복",
+      "inner": true
+    },
+    {
+      "who": "부장",
+      "text": "어쩌지, 김 대리?/나도 그날 쉬는데.",
+      "emotion": "부장님 등장",
+      "inner": false
+    },
+    {
+      "who": "모찌",
+      "text": "그럼… 제 연차는요?",
+      "emotion": "당황",
+      "inner": false
+    },
+    {
+      "who": "부장",
+      "text": "일단 내 일 좀/대신 해 줘.",
+      "emotion": "서류",
+      "inner": false
+    },
+    {
+      "who": "콩이",
+      "text": "잠깐만요. 그럼/김 대리님 일은요?",
+      "emotion": "당황",
+      "inner": false
+    },
+    {
+      "who": "부장",
+      "text": "그것도 김 대리가 해야지./그래서 대리잖아!",
+      "emotion": "폭소",
+      "inner": false
+    },
+    {
+      "who": "모찌",
+      "text": "내가 대리인 건 맞는데…/내 대리는 왜 없지?",
+      "emotion": "야근 피로",
+      "notify": "월요일 · 오후 11시/부장님이 휴가 중입니다.",
+      "inner": true
+    }
+  ]
+}

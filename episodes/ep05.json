@@ -1,0 +1,74 @@
+{
+  "episode": 5,
+  "title": "음소거인 줄 알았는데",
+  "direction": "mic",
+  "tighten": true,
+  "seconds": 36,
+  "seed": 505,
+  "lines": [
+    {
+      "who": "모찌",
+      "text": "역시… {재택근무}가 최고야.",
+      "emotion": "행복",
+      "inner": true,
+      "speed": 1.196
+    },
+    {
+      "who": "부장",
+      "text": "자, 오늘은 짧게/[5분만] 합시다.",
+      "emotion": "부장님 등장",
+      "inner": false,
+      "speed": 1.104,
+      "spoken": "자, 오늘은 짧게 오 분만 합시다."
+    },
+    {
+      "who": "부장",
+      "text": "그래서 다시 처음부터/설명하자면…",
+      "emotion": "기대",
+      "inner": false,
+      "speed": 1.086
+    },
+    {
+      "who": "모찌",
+      "text": "아… 이럴 거면 그냥/{메일로 보내시지…}",
+      "emotion": "직장인 현타",
+      "inner": false,
+      "speed": 1.053
+    },
+    {
+      "who": "모찌",
+      "text": "……나 이직해야 되나?",
+      "emotion": "놀람",
+      "inner": true,
+      "speed": 1.148
+    },
+    {
+      "who": "부장",
+      "text": "김 대리.",
+      "emotion": "부장님 등장",
+      "inner": false,
+      "speed": 0.8
+    },
+    {
+      "who": "부장",
+      "text": "……나도 그렇게 생각해.",
+      "emotion": "기대",
+      "inner": false,
+      "speed": 1.098
+    },
+    {
+      "who": "부장",
+      "text": "그럼 김 대리가 정리해서/메일로 보내 줘.",
+      "emotion": "행복",
+      "inner": false,
+      "speed": 1.293
+    },
+    {
+      "who": "모찌",
+      "text": "……입이 방정이지.",
+      "emotion": "직장인 현타",
+      "inner": true,
+      "speed": 0.948
+    }
+  ]
+}

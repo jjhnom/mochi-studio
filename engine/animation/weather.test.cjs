@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict')
+const {compile,state}=require('../timeline.cjs')
+const {travel}=require('./weather.cjs')
+const direct=require('../production/direct.cjs')
+const sets=['atrium_day','maple_walk','rain_arcade','snow_square']
+const shot=(set,i,environment)=>({id:'room'+i,start:i*2,dur:2,set,environment,actors:[{who:'mochi',keys:[[0,{x:0}]]}]})
+const script=shots=>({fps:30,size:[540,960],design:'v4',shots})
+const get=(p,f)=>state(p.shots.find(s=>s.end>f),f,[]).project.environment
+const p=compile(script(sets.map((s,i)=>shot(s,i))))
+for(const f of [211,148,71,0,132]){
+ const c=get(p,f)
+ assert.equal(c.time,f/30)
+ assert.deepEqual(c,get(compile(script(sets.map((s,i)=>shot(s,i)))),f))
+ assert.equal(c.weather,['clear','clear','rain','snow'][Math.floor(f/60)])
+}
+const frozen=compile(script([shot(sets[0],0,false)]))
+assert.deepEqual(get(frozen,0),get(frozen,59))
+const cut=compile(script([shot(sets[0],0),{...shot(sets[0],1,{traffic:false,weather:'snow',intensity:.4}),windKeys:[[0,-1],[1,1]]}]))
+assert.equal(get(cut,60).time,2)
+assert.equal(get(cut,90).wind,1)
+assert.equal(get(cut,75).wind,0)
+assert.equal(get(cut,75).traffic,false)
+assert.equal(get(cut,75).weather,'snow')
+assert.equal(get(compile(script([shot('office_day',0)])),0),undefined)
+for(const x of [{traffic:3},{weather:'mist'},{intensity:-1},{intensity:1.3},{staff:'no'},{puffer:2},'snow'])
+ assert.throws(()=>compile(script([shot(sets[0],0,x)])),/environment/)
+assert.equal(travel(3,0,-4,20),8)
+const draft={episode:99,title:'사계절',seconds:20,lines:sets.map(set=>({set,who:'모찌',emotion:'기대',text:'오늘 날씨 좋다.',environment:{traffic:false}}))}
+direct.validate(draft)
+const result=direct.direct(draft,draft.lines.map(l=>({...l,duration:1})))
+assert.deepEqual(result.shots.map(s=>s.set),sets)
+assert.ok(result.shots.every(s=>s.environment.traffic===false))
+console.log('PASS V9.7 locations, weather, freeze, cut clock, wind, seek and script settings')

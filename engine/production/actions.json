@@ -1,0 +1,384 @@
+{
+  "강조": {
+    "punct": "[!！]",
+    "duration": 0.81,
+    "channels": {
+      "lean": 1,
+      "raise": 0.91
+    },
+    "variants": [
+      {
+        "name": "앞으로 손 들기",
+        "channels": {
+          "lean": 1,
+          "raise": 0.9
+        }
+      },
+      {
+        "name": "주먹 쥐기",
+        "channels": {
+          "fist": 1
+        }
+      },
+      {
+        "name": "제자리 깡총",
+        "channels": {
+          "jump": 1
+        }
+      },
+      {
+        "name": "가리키기",
+        "channels": {
+          "point": 1,
+          "lean": 0.4
+        },
+        "extra": true
+      }
+    ]
+  },
+  "질문": {
+    "punct": "[?？]",
+    "end": true,
+    "duration": 1.12,
+    "channels": {
+      "tilt": 1,
+      "palm": 1
+    },
+    "variants": [
+      {
+        "name": "갸웃과 손바닥",
+        "channels": {
+          "tilt": 1,
+          "palm": 1
+        }
+      },
+      {
+        "name": "갸웃",
+        "channels": {
+          "tilt": 1.22
+        }
+      },
+      {
+        "name": "어깨 으쓱",
+        "channels": {
+          "shrug": 1
+        }
+      },
+      {
+        "name": "한쪽 귀 접고 갸웃",
+        "channels": {
+          "foldEar": 1,
+          "tilt": 0.7
+        }
+      },
+      {
+        "name": "양손 펴 보이기",
+        "channels": {
+          "open": 1,
+          "shrug": 0.35
+        },
+        "extra": true
+      }
+    ]
+  },
+  "말줄임": {
+    "punct": "…|\\.\\.\\.",
+    "duration": 1.32,
+    "channels": {
+      "down": 1,
+      "slump": 0.64
+    },
+    "variants": [
+      {
+        "name": "고개 숙이기",
+        "channels": {
+          "down": 1
+        }
+      },
+      {
+        "name": "시선 피하기",
+        "channels": {
+          "avert": 1
+        }
+      },
+      {
+        "name": "귀 처짐",
+        "channels": {
+          "droopEar": 1
+        }
+      },
+      {
+        "name": "머리 긁기",
+        "channels": {
+          "scratch": 1
+        },
+        "extra": true
+      }
+    ]
+  },
+  "기대": {
+    "moods": [
+      "기대",
+      "행복"
+    ],
+    "duration": 1.48,
+    "channels": {
+      "bounce": 1,
+      "gather": 1
+    },
+    "variants": [
+      {
+        "name": "통통 튀기",
+        "channels": {
+          "bounce": 1
+        }
+      },
+      {
+        "name": "양손 모으기",
+        "channels": {
+          "gather": 1
+        }
+      },
+      {
+        "name": "좌우 흔들기",
+        "channels": {
+          "sway": 1
+        }
+      },
+      {
+        "name": "두 손 맞잡기",
+        "channels": {
+          "clasp": 1
+        },
+        "extra": true
+      }
+    ]
+  },
+  "움찔": {
+    "moods": [
+      "당황",
+      "놀람"
+    ],
+    "duration": 0.94,
+    "channels": {
+      "recoil": 1,
+      "raise": 1
+    },
+    "variants": [
+      {
+        "name": "뒤로 움찔",
+        "channels": {
+          "recoil": 1
+        }
+      },
+      {
+        "name": "양손 가슴 앞",
+        "channels": {
+          "gather": 1
+        }
+      },
+      {
+        "name": "귀 쫑긋과 눈 커짐",
+        "channels": {
+          "perk": 1,
+          "widen": 1
+        }
+      },
+      {
+        "name": "뺨 감싸기",
+        "channels": {
+          "cheek": 1,
+          "recoil": 0.4
+        },
+        "extra": true
+      },
+      {
+        "name": "머리 긁기",
+        "channels": {
+          "scratch": 1
+        },
+        "extra": true
+      }
+    ]
+  },
+  "팔짱": {
+    "channels": {
+      "fold": 1,
+      "stamp": 1
+    }
+  },
+  "한숨": {
+    "moods": [
+      "직장인 현타",
+      "절망",
+      "야근 피로"
+    ],
+    "channels": {
+      "slump": 1,
+      "sigh": 1
+    },
+    "variants": [
+      {
+        "name": "어깨 처지기",
+        "channels": {
+          "slump": 1
+        }
+      },
+      {
+        "name": "고개 젖혀 숨 내쉬기",
+        "channels": {
+          "sigh": 1,
+          "exhale": 1
+        }
+      },
+      {
+        "name": "뺨 감싸기",
+        "channels": {
+          "cheek": 0.85,
+          "slump": 0.5
+        },
+        "extra": true
+      }
+    ]
+  },
+  "억지 미소": {
+    "moods": [
+      "억지 미소"
+    ],
+    "channels": {
+      "wave": 1,
+      "smile": 1
+    }
+  },
+  "폭소": {
+    "moods": [
+      "폭소"
+    ],
+    "channels": {
+      "belly": 1
+    }
+  },
+  "턱 들기": {
+    "channels": { "chinUp": 1 }
+  },
+  "숙여 보기": {
+    "channels": { "leanIn": 1 }
+  },
+  "고개 기울이기": {
+    "end": true,
+    "duration": 1.54,
+    "channels": { "tilt": 0.8 }
+  },
+  "눈 굴리기": {
+    "moods": ["짜증"],
+    "channels": {
+      "roll": 1
+    }
+  },
+  "끄덕임": {
+    "channels": {
+      "nod": 1
+    }
+  },
+  "손 흔들기": {
+    "channels": {
+      "wave": 1
+    }
+  },
+  "손 들기": {
+    "channels": {
+      "raise": 1
+    }
+  },
+  "깡총": {
+    "channels": {
+      "bounce": 1
+    }
+  },
+  "강세": {
+    "duration": 0.36,
+    "variants": [
+      {
+        "name": "끄덕임",
+        "channels": {
+          "nod": 1
+        }
+      },
+      {
+        "name": "손짓",
+        "channels": {
+          "beatHand": 1
+        }
+      },
+      {
+        "name": "눈썹·귀",
+        "channels": {
+          "perk": 0.62
+        }
+      },
+      {
+        "name": "기울임",
+        "channels": {
+          "lean": 0.68
+        }
+      },
+      {
+        "name": "손짓 반대손",
+        "channels": {
+          "beatHand": 1,
+          "otherHand": 1
+        }
+      }
+    ]
+  },
+  "가방 끈 쥐기": {
+    "duration": 1.16,
+    "channels": {
+      "grip": 1
+    }
+  },
+  "멍하니 정지": {
+    "duration": 1.3,
+    "channels": {
+      "still": 1
+    }
+  },
+  "배웅": {
+    "duration": 1.48,
+    "channels": {
+      "farewell": 1
+    }
+  },
+  "가리키기": {
+    "duration": 1.1,
+    "channels": {
+      "point": 1,
+      "lean": 0.4
+    }
+  },
+  "양손 펴 보이기": {
+    "duration": 1.2,
+    "channels": {
+      "open": 1,
+      "shrug": 0.35
+    }
+  },
+  "머리 긁기": {
+    "duration": 1.4,
+    "channels": {
+      "scratch": 1
+    }
+  },
+  "두 손 맞잡기": {
+    "duration": 1.5,
+    "channels": {
+      "clasp": 1
+    }
+  },
+  "뺨 감싸기": {
+    "duration": 1.4,
+    "channels": {
+      "cheek": 1
+    }
+  }
+}

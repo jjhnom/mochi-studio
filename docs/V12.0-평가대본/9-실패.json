@@ -1,0 +1,16 @@
+{
+  "title": "안 되는 지시 모음",
+  "episode": 129,
+  "seconds": 14,
+  "studioVersion": 10,
+  "seed": 129,
+  "lines": [
+    {"who": "모찌", "text": "출발!", "emotion": "기대", "set": "atrium_day", "action": "run", "gap": 0.2},
+    {"who": "부장", "text": "모찌 씨, 이거 받아요.", "emotion": "행복", "framing": "portrait", "action": {"type": "handoff", "to": "모찌", "prop": "papers"}},
+    {"who": "모찌", "text": "감사합니다!/잘 먹을게요!", "emotion": "행복", "action": "eat"},
+    {"who": "모찌", "text": "진짜 맛있어요./최고예요!", "emotion": "폭소"},
+    {"who": "단비", "text": "콩이 씨,/이 서류 전달이요.", "emotion": "기대", "set": "copy_room", "action": {"type": "handoff", "to": "콩이", "prop": "papers"}},
+    {"who": "콩이", "text": "네, 받았어요!", "emotion": "행복"},
+    {"who": "박 과장", "text": "저도 여기 있어요.", "emotion": "행복", "camera": false, "action": "run"}
+  ]
+}

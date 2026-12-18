@@ -1,0 +1,274 @@
+{
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "seed": 31,
+  "shots": [
+    {
+      "id": "wait",
+      "start": 0,
+      "dur": 4.5,
+      "set": "office_dusk",
+      "camera": {
+        "keys": [
+          [
+            0,
+            {
+              "dist": 6.7,
+              "height": 1.61
+            }
+          ],
+          [
+            1.1,
+            {
+              "dist": 5.7,
+              "height": 1.77
+            }
+          ],
+          [
+            4.5,
+            {
+              "dist": 4.72,
+              "height": 2.13
+            }
+          ]
+        ]
+      },
+      "actors": [
+        {
+          "who": "mochi",
+          "keys": [
+            [
+              0,
+              {
+                "pose": "stand",
+                "turn": -5,
+                "mood": 0.14,
+                "part": 0.02,
+                "gaze": 0.1
+              }
+            ],
+            [
+              0.88,
+              {
+                "mood": -0.25,
+                "lookUp": 0.6,
+                "ears": 0.35
+              }
+            ],
+            [
+              1.34,
+              {
+                "turn": 13,
+                "gaze": 0.72,
+                "lookUp": 0.28
+              }
+            ],
+            [
+              2.2,
+              {
+                "turn": 4,
+                "mood": -0.65,
+                "ears": 0.75
+              }
+            ],
+            [
+              3.1,
+              {
+                "turn": -9,
+                "gaze": -0.6,
+                "mood": -0.5
+              }
+            ],
+            [
+              4.23,
+              {
+                "closed": 0,
+                "gaze": 0,
+                "ears": 0.28
+              }
+            ],
+            [
+              4.33,
+              {
+                "closed": 1
+              }
+            ],
+            [
+              4.44,
+              {
+                "closed": 0,
+                "mood": 0.23
+              }
+            ]
+          ]
+        }
+      ],
+      "texts": [
+        {
+          "t0": 0,
+          "t1": 0.93,
+          "style": "title",
+          "text": "동물주식회사/{퇴근 1분 전}"
+        },
+        {
+          "t0": 1,
+          "t1": 2,
+          "style": "clock",
+          "text": "17:59:53"
+        },
+        {
+          "t0": 2,
+          "t1": 3,
+          "style": "clock",
+          "text": "17:59:54"
+        },
+        {
+          "t0": 3,
+          "t1": 4,
+          "style": "clock",
+          "text": "17:59:55"
+        },
+        {
+          "t0": 4,
+          "t1": 4.5,
+          "style": "clock",
+          "text": "17:59:56"
+        }
+      ]
+    },
+    {
+      "id": "chicken",
+      "start": 4.5,
+      "dur": 3.5,
+      "set": "office_dusk",
+      "transition": "whip",
+      "camera": {
+        "keys": [
+          [
+            0,
+            {
+              "dist": 4.42,
+              "height": 2.15
+            }
+          ],
+          [
+            1.6,
+            {
+              "dist": 4.02,
+              "height": 2.23
+            }
+          ],
+          [
+            2,
+            {
+              "dist": 4.08
+            }
+          ],
+          [
+            3.5,
+            {
+              "dist": 6.6,
+              "height": 1.6
+            }
+          ]
+        ]
+      },
+      "actors": [
+        {
+          "who": "mochi",
+          "keys": [
+            [
+              0,
+              {
+                "mood": 0.14,
+                "ears": 0.1,
+                "turn": -13,
+                "lookUp": 0.14
+              }
+            ],
+            [
+              0.5,
+              {
+                "mood": 0.55,
+                "turn": 2,
+                "lookUp": 0.55
+              }
+            ],
+            [
+              1.39,
+              {
+                "mood": 1,
+                "turn": 9,
+                "gaze": 0.32,
+                "shock": 0.12
+              }
+            ],
+            [
+              2.15,
+              {
+                "pose": "walk",
+                "move": 0,
+                "turn": -9,
+                "gaze": -0.13,
+                "lookUp": 0,
+                "shock": 0,
+                "mood": 0.9
+              }
+            ],
+            [
+              3.5,
+              {
+                "move": 1.64,
+                "yaw": -10,
+                "mood": 0.66
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "voices": [
+    {
+      "file": "wait.wav",
+      "start": 1.14,
+      "who": "mochi",
+      "caption": "제발, {딱 1분만}/조용히 가자."
+    },
+    {
+      "file": "chicken.wav",
+      "start": 4.97,
+      "who": "mochi",
+      "caption": "아, 오늘은 {치킨}이다!"
+    }
+  ],
+  "music": {
+    "file": "../../assets/audio/music.wav",
+    "gain": 0.42
+  },
+  "sfx": [
+    {
+      "file": "../../assets/sfx/tick.wav",
+      "t": 1
+    },
+    {
+      "file": "../../assets/sfx/tick.wav",
+      "t": 2
+    },
+    {
+      "file": "../../assets/sfx/tick.wav",
+      "t": 3
+    },
+    {
+      "file": "../../assets/sfx/tick.wav",
+      "t": 4
+    },
+    {
+      "file": "../../assets/sfx/whip.wav",
+      "t": 4.45
+    }
+  ]
+}

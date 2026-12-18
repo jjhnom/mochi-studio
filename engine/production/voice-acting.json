@@ -1,0 +1,67 @@
+﻿{
+  "_설명": "V8.2 연기 보정. speed는 감정 속도에 곱하는 배수(대화 속도로 올림), expand는 억양 폭 배수(1보다 크면 높낮이가 넓어짐), final은 마지막 음절 길이 배수입니다. tones의 speed는 그룹 speed에 한 번 더 곱합니다. 대본의 speed·pitch 지정은 그대로 우선합니다.",
+  "groups": {
+    "panic": {
+      "speed": 1.32,
+      "expand": 1.35,
+      "final": 1.0
+    },
+    "bright": {
+      "speed": 1.22,
+      "expand": 1.3,
+      "final": 1.0
+    },
+    "boss": {
+      "speed": 1.15,
+      "expand": 1.2,
+      "final": 1.1
+    },
+    "tired": {
+      "speed": 1.12,
+      "expand": 1.2,
+      "final": 1.3
+    },
+    "기본": {
+      "speed": 1.2,
+      "expand": 1.25,
+      "final": 1.0
+    }
+  },
+  "tones": {
+    "의문": {
+      "speed": 1.05,
+      "final": 1.3
+    },
+    "불길": {
+      "speed": 1.0,
+      "final": 1.35
+    },
+    "멍": {
+      "speed": 0.94,
+      "expand": 1.0,
+      "final": 1.45
+    },
+    "체념웃음": {
+      "speed": 1.03,
+      "final": 1.3
+    }
+  },
+  "question_final": 1.2,
+  "cast": {
+    "_설명": "배역별 보정. speed와 expand(억양 폭)는 한 번 더 곱하고, final은 이 값보다 짧아지지 않게 합니다.",
+    "상무": {
+      "speed": 0.8,
+      "final": 1.4
+    },
+    "단비": {
+      "speed": 1.05,
+      "final": 1.0,
+      "expand": 0.72
+    },
+    "박 과장": {
+      "speed": 1.0,
+      "final": 1.0,
+      "expand": 1.15
+    }
+  }
+}

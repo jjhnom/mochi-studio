@@ -1,0 +1,59 @@
+{
+  "title": "라떼는 말이야",
+  "episode": 7,
+  "direction": "latte",
+  "seconds": 32,
+  "seed": 707,
+  "lines": [
+    {
+      "who": "부장",
+      "text": "다들 자리 정리해!/상무님 오신다!",
+      "emotion": "당황",
+      "inner": false
+    },
+    {
+      "who": "콩이",
+      "text": "라떼 상무님이요?/소문으로만 들었어요!",
+      "emotion": "놀람",
+      "inner": false
+    },
+    {
+      "who": "모찌",
+      "text": "오늘 퇴근은…/글렀다.",
+      "emotion": "직장인 현타",
+      "inner": true
+    },
+    {
+      "who": "상무",
+      "text": "음… 라떼는/말이야…",
+      "emotion": "기대",
+      "inner": false
+    },
+    {
+      "who": "부장",
+      "text": "네! 저희 팀은/매일 야근합니다!",
+      "emotion": "억지 미소",
+      "inner": false
+    },
+    {
+      "who": "상무",
+      "text": "야근? 라떼는/6시면 다 퇴근했어.",
+      "emotion": "짜증",
+      "inner": false,
+      "spoken": "야근? 라떼는 여섯 시면 다 퇴근했어."
+    },
+    {
+      "who": "모찌",
+      "text": "상무님…/{최고}세요!",
+      "emotion": "행복",
+      "inner": true
+    },
+    {
+      "who": "상무",
+      "text": "자, 다들 퇴근하게./부장은 남고.",
+      "emotion": "기대",
+      "inner": false,
+      "punchline": true
+    }
+  ]
+}

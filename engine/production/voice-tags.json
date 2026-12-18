@@ -1,0 +1,258 @@
+{
+  "model": "supertonic-3",
+  "package": "1.3.1",
+  "sources": [
+    "https://huggingface.co/Supertone/supertonic-3",
+    "https://huggingface.co/Supertone/supertonic-3/discussions/6",
+    "https://github.com/supertone-oss-archive/supertonic/issues/155"
+  ],
+  "note": "공식 예시 3개와 사용자 보고 7개. 성공 보장이 아닌 특정 합성본 청취 기록. deltaMs는 무음 정리 후 대조군과의 차이.",
+  "probe": {
+    "lang": "ko",
+    "text": "<tag> 잠깐만요.",
+    "seed": 771,
+    "steps": 14,
+    "speed": 1,
+    "control": {
+      "F1": {
+        "wav": "979c0854be34668118db4c9b.wav",
+        "deltaMs": 0
+      },
+      "M2": {
+        "wav": "e171740ededd0356a0b4d084.wav",
+        "deltaMs": 0
+      },
+      "F2": {
+        "wav": "3d643121ff19cd124ff46701.wav",
+        "deltaMs": 0
+      }
+    },
+    "secondText": "<tag> 잠시만요! 저도 탈게요!",
+    "secondSeed": 812,
+    "secondSpeed": 0.97
+  },
+  "tags": {
+    "<breath>": {
+      "name": "들숨",
+      "source": "model-card",
+      "notes": "세 목소리 모두 짧은 문장에서 불명확, 긴 문장에서 들숨 확인",
+      "voices": {
+        "F1": {
+          "wav": "c835befc4e770143df511771.wav",
+          "deltaMs": 25,
+          "heard": "별도 소리 불명확",
+          "long": "들숨"
+        },
+        "M2": {
+          "wav": "187f8e2876ef0c60bb5b795e.wav",
+          "deltaMs": 103,
+          "heard": "별도 소리 불명확",
+          "long": "들숨"
+        },
+        "F2": {
+          "wav": "a9cb5979816694085b1a5b89.wav",
+          "deltaMs": 83,
+          "heard": "별도 소리 불명확",
+          "long": "들숨"
+        }
+      }
+    },
+    "<sigh>": {
+      "name": "한숨",
+      "source": "model-card",
+      "notes": "짧은 문장 및 긴 문장에서 불명확 · F1에서 문장 중간과 연속 두 번으로 재시도 시 한숨 확인",
+      "voices": {
+        "F1": {
+          "wav": "ea6ec367dc4f5027deeb96c7.wav",
+          "deltaMs": -81,
+          "heard": "별도 소리 불명확",
+          "long": "별도 소리 불명확"
+        },
+        "M2": {
+          "wav": "050a5ce6fdb98ba221332f7b.wav",
+          "deltaMs": 0,
+          "heard": "별도 소리 불명확",
+          "long": "별도 소리 불명확"
+        },
+        "F2": {
+          "wav": "eeb0755ce98c1fd79e94f10a.wav",
+          "deltaMs": -52,
+          "heard": "별도 소리 불명확",
+          "long": "별도 소리 불명확"
+        }
+      }
+    },
+    "<laugh>": {
+      "name": "웃음",
+      "source": "model-card",
+      "notes": "짧은 문장 F2만 들림, 긴 문장에서 세 목소리 모두 짧은 웃음 확인",
+      "voices": {
+        "F1": {
+          "wav": "11d06ec5e882493e51339e0e.wav",
+          "deltaMs": 70,
+          "heard": "별도 소리 불명확",
+          "long": "짧은 웃음"
+        },
+        "M2": {
+          "wav": "1c5cb4c8c281bf461b8482dd.wav",
+          "deltaMs": 115,
+          "heard": "별도 소리 불명확",
+          "long": "짧은 웃음"
+        },
+        "F2": {
+          "wav": "1f69fe1e026c74b3884d7d28.wav",
+          "deltaMs": 245,
+          "heard": "짧은 웃음",
+          "long": "짧은 웃음"
+        }
+      }
+    },
+    "<surprise>": {
+      "name": "놀람",
+      "source": "community",
+      "voices": {
+        "F1": {
+          "wav": "bb3ad17553136bb50280dd50.wav",
+          "deltaMs": 442,
+          "heard": "태그 발음 섞임"
+        },
+        "M2": {
+          "wav": "1b0fafa9b5e5fd4329a90d46.wav",
+          "deltaMs": 327,
+          "heard": "태그 발음 섞임"
+        },
+        "F2": {
+          "wav": "4f4fbb984834304564ab8660.wav",
+          "deltaMs": 450,
+          "heard": "태그 발음 섞임"
+        }
+      }
+    },
+    "<scream>": {
+      "name": "비명",
+      "source": "community",
+      "voices": {
+        "F1": {
+          "wav": "90951bc6558b1eacb9ad71a4.wav",
+          "deltaMs": 254,
+          "heard": "태그 발음 섞임"
+        },
+        "M2": {
+          "wav": "3bb100d757f7c44b9cb6b872.wav",
+          "deltaMs": 127,
+          "heard": "별도 소리 불명확"
+        },
+        "F2": {
+          "wav": "a4a8227f0031c691425c9633.wav",
+          "deltaMs": 215,
+          "heard": "별도 소리 불명확"
+        }
+      }
+    },
+    "<throatclear>": {
+      "name": "헛기침",
+      "source": "community",
+      "voices": {
+        "F1": {
+          "wav": "412572ac537b2cb947e7a246.wav",
+          "deltaMs": 523,
+          "heard": "태그 발음 섞임"
+        },
+        "M2": {
+          "wav": "73a7221cb630041694f4242e.wav",
+          "deltaMs": 179,
+          "heard": "태그 발음 섞임"
+        },
+        "F2": {
+          "wav": "af8f4d878e9692cd74ff6d17.wav",
+          "deltaMs": 136,
+          "heard": "별도 소리 불명확"
+        }
+      }
+    },
+    "<sad>": {
+      "name": "슬픔",
+      "source": "community",
+      "voices": {
+        "F1": {
+          "wav": "e719c96bf66b9cf473fc61eb.wav",
+          "deltaMs": 116,
+          "heard": "별도 소리 불명확"
+        },
+        "M2": {
+          "wav": "c82a6479ae35fb32520dd363.wav",
+          "deltaMs": -12,
+          "heard": "별도 소리 불명확"
+        },
+        "F2": {
+          "wav": "86f844b075857488af7546a4.wav",
+          "deltaMs": 12,
+          "heard": "별도 소리 불명확"
+        }
+      }
+    },
+    "<angry>": {
+      "name": "분노",
+      "source": "community",
+      "voices": {
+        "F1": {
+          "wav": "5072b777c6b463fc38c82b35.wav",
+          "deltaMs": 69,
+          "heard": "별도 소리 불명확"
+        },
+        "M2": {
+          "wav": "1ae7828360cffb46b6dd43a8.wav",
+          "deltaMs": 5,
+          "heard": "별도 소리 불명확"
+        },
+        "F2": {
+          "wav": "fdbf6c425a92a995df473912.wav",
+          "deltaMs": -52,
+          "heard": "별도 소리 불명확"
+        }
+      }
+    },
+    "<cough>": {
+      "name": "기침",
+      "source": "community",
+      "voices": {
+        "F1": {
+          "wav": "f84b23b270f6bfecf8c0ec40.wav",
+          "deltaMs": 32,
+          "heard": "별도 소리 불명확"
+        },
+        "M2": {
+          "wav": "0772c284f637b0aef7f1d32d.wav",
+          "deltaMs": 174,
+          "heard": "짧은 헛기침 비슷한 소리"
+        },
+        "F2": {
+          "wav": "9339215d184675a021671a93.wav",
+          "deltaMs": 115,
+          "heard": "짧은 음절, 기침 불명확"
+        }
+      }
+    },
+    "<yawn>": {
+      "name": "하품",
+      "source": "community",
+      "voices": {
+        "F1": {
+          "wav": "b070721a7f5af396b52a208c.wav",
+          "deltaMs": 4,
+          "heard": "별도 소리 불명확"
+        },
+        "M2": {
+          "wav": "b6713ed49cc3359deb93a6fd.wav",
+          "deltaMs": -12,
+          "heard": "별도 소리 불명확"
+        },
+        "F2": {
+          "wav": "ceb09efbbf4a702c75453305.wav",
+          "deltaMs": -61,
+          "heard": "별도 소리 불명확"
+        }
+      }
+    }
+  }
+}

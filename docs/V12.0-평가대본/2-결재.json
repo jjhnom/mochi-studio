@@ -1,0 +1,14 @@
+{
+  "title": "한 번에 통과",
+  "episode": 122,
+  "seconds": 22,
+  "studioVersion": 10,
+  "seed": 122,
+  "lines": [
+    {"who": "모찌", "text": "부장님, 기획서/다 됐습니다!", "emotion": "기대", "set": "office_day", "action": {"type": "handoff", "to": "부장", "prop": "papers"}},
+    {"who": "부장", "text": "오, 빠르네요./어디 봅시다.", "emotion": "행복"},
+    {"who": "모찌", "text": "(이번엔 제발/한 번에 통과…)", "emotion": "기대", "inner": true},
+    {"who": "부장", "text": "음… 근데 이거/작년 거네요?", "emotion": "당황"},
+    {"who": "모찌", "text": "네?! 파일을/잘못 뽑았어요!", "emotion": "놀람"}
+  ]
+}

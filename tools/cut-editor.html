@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>모찌 스튜디오 · 컷 편집기</title>
+<style>
+  :root { color-scheme: light; --paper:#f5f5ee; --white:#fefefa; --ink:#202a25; --sub:#55655b; --line:#dbe1d4; --green:#315644; --lime:#e5f3b4; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.55 "Malgun Gothic",system-ui,sans-serif; }
+  header { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px max(5vw,20px); background:#222d27; color:#f5f5ee; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:700; }
+  .brand span { display:grid; place-items:center; width:30px; height:30px; border-radius:9px; background:var(--lime); color:var(--ink); }
+  main { width:min(1240px, 92vw); margin:28px auto 42px; }
+  h1,h2,p { margin:0; }
+  h1 { font-size:clamp(24px,4vw,38px); line-height:1.18; letter-spacing:-.06em; }
+  h2 { font-size:18px; letter-spacing:-.035em; }
+  .heading { margin-bottom:20px; display:flex; align-items:end; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  #episode,#status { color:var(--sub); }
+  .layout { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(260px,1fr); gap:18px; align-items:start; }
+  .card { border:1px solid var(--line); border-radius:16px; background:var(--white); overflow:hidden; }
+  .card-head { padding:14px 18px; border-bottom:1px solid var(--line); }
+  .screens { display:grid; grid-template-columns:1fr 1fr; gap:1px; background:#404944; }
+  figure { margin:0; min-width:0; padding:12px 12px 14px; background:#222d27; color:white; text-align:center; }
+  figcaption { margin:0 0 8px; color:#edf2ec; font-size:14px; font-weight:700; }
+  .screen { display:grid; position:relative; isolation:isolate; aspect-ratio:9/16; height:clamp(250px,44vh,400px); max-width:100%; margin:0 auto 10px; background:#131c17; border-radius:9px; overflow:hidden; }
+  video { display:block; width:100%; height:100%; position:absolute; inset:0; object-fit:contain; }
+  #empty { align-self:center; padding:12px; color:#cedbce; font-size:13px; }
+  button,select,input,a { font:inherit; }
+  button,.button,select { border:1px solid var(--line); border-radius:9px; padding:8px 12px; color:var(--ink); background:var(--white); }
+  button,.button { cursor:pointer; font-weight:700; }
+  button:disabled,select:disabled { cursor:default; opacity:.54; }
+  button:not(:disabled):hover,.button:hover { filter:brightness(.96); }
+  :focus-visible { outline:2px solid #809c49; outline-offset:3px; }
+  .timeline { padding:13px 18px 16px; }
+  .rail { display:flex; gap:2px; height:22px; margin:0 0 9px; }
+  .rail button { padding:0; min-width:3px; border:0; border-radius:4px; background:#dce5d6; }
+  .rail button[aria-pressed="true"] { background:#446e55; }
+  .ticks { display:flex; justify-content:space-between; color:var(--sub); font-size:12px; }
+  .side { display:grid; gap:16px; }
+  .form { padding:16px 18px; display:grid; gap:14px; }
+  .form label { display:block; font-weight:700; margin-bottom:4px; }
+  .form select { width:100%; }
+  .control { display:grid; grid-template-columns:1fr auto; align-items:center; gap:9px; }
+  input[type="range"] { width:100%; min-width:60px; accent-color:var(--green); margin:0; }
+  output { font-variant-numeric:tabular-nums; min-width:5em; text-align:right; }
+  #dialogue { font-size:19px; line-height:1.45; font-weight:700; overflow-wrap:anywhere; }
+  #actions,#status,#folder { font-size:13px; overflow-wrap:anywhere; }
+  #actions { color:var(--sub); }
+  .stats { display:grid; grid-template-columns:1fr auto auto; gap:4px 10px; padding:9px 0 0; border-top:1px solid var(--line); align-items:baseline; font-variant-numeric:tabular-nums; font-size:13px; }
+  .stat-label { color:var(--sub); }
+  .submit { background:var(--lime); border-color:#d2e2a2; min-height:43px; }
+  .button { display:inline-block; text-align:center; text-decoration:none; }
+  .rows { overflow:auto; max-height:310px; padding:6px; }
+  .rows button { display:grid; width:100%; grid-template-columns:24px 46px minmax(0,1fr) 49px; gap:6px; align-items:center; text-align:left; border-color:transparent; background:transparent; font-weight:400; font-size:13px; }
+  .rows button[aria-pressed="true"] { background:#eff4e4; font-weight:700; }
+  .rows button span:nth-child(3) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .rows button span:last-child { color:var(--sub); font-variant-numeric:tabular-nums; text-align:right; }
+  [hidden] { display:none !important; }
+  #status[data-error="true"] { color:#9d321f; }
+  @media (max-width:800px) { .layout { grid-template-columns:1fr; } .screen { height:clamp(230px,43vh,340px); } .rows { max-height:240px; } }
+  @media (max-width:440px) { figure { padding:9px 6px; } .screen { width:100%; height:auto; } figure button { font-size:12px; } }
+</style>
+</head>
+<body>
+<header><div class="brand"><span aria-hidden="true">모</span>모찌 스튜디오</div><div>동물주식회사</div></header>
+<main>
+  <div class="heading"><h1>컷 편집기</h1><p id="episode"></p></div>
+  <div class="layout">
+    <section class="card" aria-labelledby="compare-title">
+      <div class="card-head"><h2 id="compare-title">장면 비교</h2></div>
+      <div class="screens">
+        <figure>
+          <figcaption>원본</figcaption>
+          <div class="screen"><video id="original" controls playsinline preload="auto" aria-label="원본 영상"></video></div>
+          <button id="original-play" type="button">원본 구간 재생</button>
+        </figure>
+        <figure>
+          <figcaption>수정안</figcaption>
+          <div class="screen"><p id="empty">수정안을 만들면<br>이곳에 표시됩니다.</p><video id="preview" controls playsinline preload="auto" aria-label="수정 영상" hidden></video></div>
+          <button id="preview-play" type="button" disabled>수정 구간 재생</button>
+        </figure>
+      </div>
+      <div class="timeline">
+        <div id="rail" class="rail" role="group" aria-label="컷 타임라인"></div>
+        <div class="ticks"><span>0초</span><span id="total"></span></div>
+      </div>
+    </section>
+    <div class="side">
+      <section class="card" aria-labelledby="edit-title">
+        <div class="card-head"><h2 id="edit-title">컷 설정</h2></div>
+        <form id="edit" class="form">
+          <div><p id="dialogue"></p><p id="actions"></p></div>
+          <div><label for="delay">대사 전 여백 조정</label><div class="control"><input type="range" id="delay" min="-30" max="30" step="1" value="0"><output id="delta" for="delay"></output></div></div>
+          <div><label for="framing">카메라 구도</label><select id="framing"></select></div>
+          <div class="stats" id="stats"></div>
+          <button id="render" class="submit" type="submit" disabled>미리보기 만들기</button>
+          <p id="status" role="status" aria-live="polite">회차를 불러오는 중입니다.</p>
+          <a id="download" class="button" hidden>수정 대본 내려받기</a>
+          <p id="folder" hidden></p>
+        </form>
+      </section>
+      <section class="card" aria-labelledby="list-title"><div class="card-head"><h2 id="list-title">대사 목록</h2></div><div id="rows" class="rows"></div></section>
+    </div>
+  </div>
+</main>
+<script>
+  const $ = id => document.getElementById(id)
+  const original = $('original'), preview = $('preview')
+  const delay = $('delay'), framing = $('framing')
+  let episode, index = 0, result, running = false, stopAt = Infinity
+
+  const time = frame => (frame / episode.fps).toFixed(2) + '초'
+  function status(message, error = false) {
+    $('status').textContent = message
+    $('status').dataset.error = error
+  }
+  async function request(url, options) {
+    const response = await fetch(url, options)
+    const data = await response.json()
+    if (!response.ok) throw Error(data.error)
+    return data
+  }
+  function seekOriginal() {
+    original.pause()
+    stopAt = Infinity
+    original.currentTime = (episode.baseline.rows[index].start + 0.1) / episode.fps
+  }
+  function refreshForm() {
+    const row = episode.baseline.rows[index]
+    delay.disabled = running || row.overlap
+    framing.disabled = running || row.lockCamera
+    $('render').disabled = running || (!Number(delay.value) && !framing.value)
+    $('delta').value = `${+delay.value > 0 ? '+' : ''}${time(+delay.value)}`
+  }
+  function stats() {
+    const row = episode.baseline.rows[index]
+    const next = result?.model.rows[index]
+    const entries = [['컷 시작', time(row.start), next && time(next.start)], ['대사 시작', time(row.voice), next && time(next.voice)]]
+    if (row.exitFrame != null) entries.push(['퇴장 후 여백', time(row.start - row.exitFrame), next?.exitFrame != null ? time(next.start - next.exitFrame) : null])
+    $('stats').replaceChildren()
+    for (const values of [['', '원본', '수정안'], ...entries]) {
+      values.forEach((value, col) => {
+        const item = document.createElement('span')
+        if (!col) item.className = 'stat-label'
+        item.textContent = value ?? '–'
+        $('stats').append(item)
+      })
+    }
+  }
+  function clearPreview() {
+    result = undefined
+    preview.pause()
+    preview.removeAttribute('src')
+    preview.load()
+    preview.hidden = true
+    $('empty').hidden = false
+    $('empty').textContent = '수정안을 만들면 이곳에 표시됩니다.'
+    $('download').hidden = $('folder').hidden = true
+    $('preview-play').disabled = true
+  }
+  function select(i) {
+    if (running) return
+    index = i
+    const row = episode.baseline.rows[i]
+    const previous = episode.baseline.rows[i - 1]
+    $('dialogue').textContent = `${i + 1}. ${row.who} · ${row.text}`
+    const actions = row.actions.map(a => a.name)
+    if (row.exitFrame != null) actions.unshift(...previous.actions.map(a => a.name))
+    $('actions').textContent = [row.inner && '속마음', ...actions].filter(Boolean).join(' · ')
+    delay.value = 0
+    delay.min = -Math.min(30, row.gap)
+    framing.replaceChildren(new Option(`기존 구도 · ${row.camera ?? '자동'}`, ''))
+    for (const [value, label] of Object.entries(episode.framings)) {
+      if (value !== row.framing) framing.add(new Option(label, value))
+    }
+    for (const parent of [$('rail'), $('rows')]) {
+      Array.from(parent.children).forEach((item, position) => item.setAttribute('aria-pressed', String(position === i)))
+    }
+    const list = $('rows')
+    const viewport = list.getBoundingClientRect(), item = list.children[i].getBoundingClientRect()
+    if (item.top < viewport.top) list.scrollTop += item.top - viewport.top
+    else if (item.bottom > viewport.bottom) list.scrollTop += item.bottom - viewport.bottom
+    seekOriginal()
+    clearPreview()
+    stats()
+    refreshForm()
+    status('')
+  }
+  function rowButton(row, i, rail) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    if (rail) {
+      button.style.flexGrow = row.end - row.start
+      button.style.flexBasis = '0'
+      button.title = `${i + 1}. ${row.who} · ${row.text}`
+      button.setAttribute('aria-label', button.title)
+    } else {
+      for (const value of [i + 1, row.who, row.text, time(row.start)]) {
+        const cell = document.createElement('span')
+        cell.textContent = value
+        button.append(cell)
+      }
+    }
+    button.addEventListener('click', () => select(i))
+    return button
+  }
+  function lock(on) {
+    running = on
+    for (const button of document.querySelectorAll('#rows button, #rail button')) button.disabled = on
+    refreshForm()
+  }
+  $('original-play').onclick = () => {
+    if (!episode) return
+    preview.pause()
+    const { from, to } = episode.baseline.rows[index].clip
+    stopAt = to / episode.fps
+    original.currentTime = from / episode.fps
+    original.play().catch(e => status(e.message, true))
+  }
+  original.ontimeupdate = () => {
+    if (!original.paused && original.currentTime >= stopAt) { original.pause(); stopAt = Infinity }
+  }
+  $('preview-play').onclick = () => {
+    original.pause()
+    preview.currentTime = 0
+    preview.play().catch(e => status(e.message, true))
+  }
+  function dirty() {
+    if (result) { clearPreview(); stats(); status('') }
+    refreshForm()
+  }
+  delay.oninput = dirty
+  framing.onchange = dirty
+
+  $('edit').onsubmit = async event => {
+    event.preventDefault()
+    if (running) return
+    const change = { line: index, delay: +delay.value, framing: framing.value }
+    clearPreview()
+    stats()
+    lock(true)
+    status('기존 더빙으로 컷을 다시 계산하고 있습니다.')
+    try {
+      result = await request('/api/preview', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(change) })
+      stats()
+      const url = '/runs/' + result.number
+      $('download').href = url + '/script.json'
+      $('download').hidden = false
+      $('folder').textContent = result.folder
+      $('folder').hidden = false
+      status(`${time(result.clip.to - result.clip.from)} 구간을 렌더링하고 있습니다.`)
+      $('empty').textContent = '수정 구간 렌더링 중'
+      let job
+      do {
+        await new Promise(resolve => setTimeout(resolve, 1200))
+        job = await request(url + '/status')
+      } while (job.state === 'rendering')
+      if (job.state !== 'ready') throw Error(job.error)
+      preview.src = url + '/preview.mp4'
+      preview.hidden = false
+      $('empty').hidden = true
+      $('preview-play').disabled = false
+      status(result.model.notices.length ? '미리보기가 준비됐습니다. 계획에 빠진 요청 동작이 있습니다.' : '미리보기가 준비됐습니다.')
+    } catch (error) {
+      $('empty').textContent = '수정 영상이 없습니다.'
+      status(error.message, true)
+    } finally { lock(false) }
+  }
+
+  request('/api/episode').then(data => {
+    episode = data
+    $('episode').textContent = `${episode.id.toUpperCase()} · ${episode.title}`
+    $('total').textContent = time(episode.baseline.total)
+    for (const [i, row] of episode.baseline.rows.entries()) {
+      $('rail').append(rowButton(row, i, true))
+      $('rows').append(rowButton(row, i, false))
+    }
+    original.src = '/original.mp4'
+    original.addEventListener('loadedmetadata', seekOriginal, { once:true })
+    const exit = episode.baseline.rows.findIndex(row => row.exitFrame != null)
+    select(Math.max(0, exit))
+  }).catch(error => status(error.message, true))
+</script>
+</body>
+</html>

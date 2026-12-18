@@ -1,0 +1,146 @@
+{
+  "office_day": {
+    "name": "햇살 사무실",
+    "desc": "창가 데스크 · 오전",
+    "key": "#fff4d2",
+    "rim": "#fff8ba",
+    "sun": 0.36,
+    "room": [
+      "office",
+      0.22,
+      0.05
+    ]
+  },
+  "meeting_rain": {
+    "name": "비 오는 회의실",
+    "desc": "빗줄기 · 프레젠테이션",
+    "key": "#e6f6ff",
+    "rim": "#89d8ff",
+    "sun": 0,
+    "room": [
+      "office",
+      0.34,
+      0.068
+    ]
+  },
+  "pantry": {
+    "name": "사내 탕비실",
+    "desc": "커피 머신 · 잠깐의 휴식",
+    "key": "#fff1dc",
+    "rim": "#ffca86",
+    "sun": 0.13,
+    "room": [
+      "office",
+      0.2,
+      0.046
+    ]
+  },
+  "copy_room": {
+    "name": "복사실",
+    "desc": "출력 중 · 서류 보관함",
+    "key": "#e5f7ff",
+    "rim": "#96e7eb",
+    "sun": 0.02,
+    "room": [
+      "office",
+      0.18,
+      0.04
+    ]
+  },
+  "rooftop_night": {
+    "name": "야경 옥상",
+    "desc": "달빛 · 도심 불빛",
+    "key": "#b7caff",
+    "rim": "#83bdff",
+    "sun": 0,
+    "room": [
+      "outdoors",
+      0.095,
+      0.017
+    ]
+  },
+  "corner_store": {
+    "name": "동네 편의점",
+    "desc": "음료 냉장고 · 간식 진열대",
+    "key": "#fff9ed",
+    "rim": "#ff96ac",
+    "sun": 0.045,
+    "room": [
+      "office",
+      0.29,
+      0.046
+    ]
+  },
+  "atrium_day": {
+    "name": "통유리 라운지",
+    "desc": "창가 출근 풍경",
+    "key": "#fff0d8",
+    "rim": "#b7edff",
+    "sun": 0.31,
+    "weather": "clear",
+    "room": [
+      "office",
+      0.14,
+      0.035
+    ],
+    "tint": [
+      0.97,
+      0.92,
+      1.01
+    ]
+  },
+  "maple_walk": {
+    "name": "단풍 산책길",
+    "desc": "낙엽과 가로수",
+    "key": "#ffe5c2",
+    "rim": "#ffd673",
+    "sun": 0.43,
+    "weather": "clear",
+    "room": [
+      "outdoors",
+      0.14,
+      0.035
+    ],
+    "tint": [
+      0.97,
+      0.92,
+      1.01
+    ]
+  },
+  "rain_arcade": {
+    "name": "비 오는 상점가",
+    "desc": "저녁 네온과 빗줄기",
+    "key": "#cedbff",
+    "rim": "#ff96cd",
+    "sun": 0.02,
+    "weather": "rain",
+    "room": [
+      "outdoors",
+      0.14,
+      0.035
+    ],
+    "tint": [
+      0.97,
+      0.92,
+      1.01
+    ]
+  },
+  "snow_square": {
+    "name": "눈꽃 광장",
+    "desc": "겨울 저녁과 전구",
+    "key": "#ffdfc2",
+    "rim": "#98d8ff",
+    "sun": 0.04,
+    "weather": "snow",
+    "room": [
+      "outdoors",
+      0.14,
+      0.035
+    ],
+    "tint": [
+      0.97,
+      0.92,
+      1.01
+    ]
+  }
+}

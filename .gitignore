@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+/cache/
+/engine/test_out/
+/engine/MochiStudio.html
+/output/
+/docs/thumbs/
+
+# Generated media and local settings
+/renders/**/*
+!/renders/**/
+!/renders/**/*.cjs
+!/renders/**/*.mjs
+!/renders/**/*.js
+!/renders/**/*.py
+!/renders/**/*.ps1
+/assets/locations/backgrounds.zip
+/assets/locations/tour.mp4
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.log

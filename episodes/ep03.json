@@ -1,0 +1,60 @@
+{
+  "title": "가방은 출근 중",
+  "episode": 3,
+  "seconds": 32,
+  "direction": "winter",
+  "lines": [
+    {
+      "who": "모찌",
+      "text": "영하 15도…/패딩 두 개 입길 잘했다.",
+      "emotion": "기대",
+      "inner": true,
+      "spoken": "영하 십오 도. 패딩 두 개 입길 잘했다."
+    },
+    {
+      "who": "모찌",
+      "text": "잠시만요! 저도 탈게요!",
+      "emotion": "당황",
+      "inner": false
+    },
+    {
+      "who": "모찌",
+      "bagStart": 1.53,
+      "text": "아, 죄송해요!/{가방} 앞으로 멜게요.",
+      "emotion": "당황",
+      "inner": false
+    },
+    {
+      "who": "모찌",
+      "text": "영하 15도라며…/나 왜 땀나지?",
+      "emotion": "직장인 현타",
+      "inner": true,
+      "spoken": "영하 십오 도라며... 나 왜 땀나지?"
+    },
+    {
+      "who": "모찌",
+      "text": "설마 지하철도…/꽉 찼어?",
+      "emotion": "절망",
+      "inner": true
+    },
+    {
+      "who": "모찌",
+      "text": "저 안 내려요!/아직 두 정거장 남았…",
+      "emotion": "당황",
+      "inner": false
+    },
+    {
+      "who": "모찌",
+      "text": "…내렸네.",
+      "emotion": "직장인 현타",
+      "inner": true,
+      "spoken": "내렸네."
+    },
+    {
+      "who": "모찌",
+      "text": "내 가방만…/{정시 출근} 하겠다.",
+      "emotion": "직장인 현타",
+      "inner": true
+    }
+  ]
+}

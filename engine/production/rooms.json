@@ -1,0 +1,64 @@
+{
+  "home_office":["office",0.16,0.035],
+  "chicken_shop":["cafe",0.28,0.056],
+  "office_dusk": [
+    "office",
+    0.22,
+    0.057
+  ],
+  "office_night": [
+    "office",
+    0.25,
+    0.046
+  ],
+  "cafe": [
+    "cafe",
+    0.31,
+    0.069
+  ],
+  "lobby": [
+    "office",
+    0.35,
+    0.07
+  ],
+  "holiday": [
+    "outdoors",
+    0.09,
+    0.02
+  ],
+  "boarding": [
+    "bus",
+    0.16,
+    0.058
+  ],
+  "bus": [
+    "bus",
+    0.16,
+    0.058
+  ],
+  "metro": [
+    "metro",
+    0.37,
+    0.078
+  ],
+  "transfer": [
+    "platform",
+    0.65,
+    0.087
+  ],
+  "platform": [
+    "platform",
+    0.65,
+    0.087
+  ],
+  "depart": [
+    "platform",
+    0.65,
+    0.087
+  ],
+  "snowstop": [
+    "snowstop",
+    0.085,
+    0.009
+  ]
+}

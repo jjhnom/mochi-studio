@@ -1,0 +1,15 @@
+{
+  "title": "깜짝 생일 파티",
+  "episode": 123,
+  "seconds": 24,
+  "studioVersion": 10,
+  "seed": 123,
+  "lines": [
+    {"who": "콩이", "text": "쉿! 다들/조용히!", "emotion": "기대", "set": "pantry", "gap": 0.25},
+    {"who": "단비", "text": "케이크 숨겨요,/빨리요!", "emotion": "당황", "gap": 0.25},
+    {"who": "박 과장", "text": "초는 제가/들고 있을게요.", "emotion": "행복", "gap": 0.25},
+    {"who": "모찌", "text": "(생일 노래…/첫 소절 뭐였지?)", "emotion": "당황", "inner": true, "gap": 0.25},
+    {"who": "콩이", "text": "부장님,/생일 축하드려요!", "emotion": "행복", "gap": 0.25},
+    {"who": "부장", "text": "고마워요. 근데…/사실 내 생일, 다음 달이에요.", "emotion": "폭소"}
+  ]
+}

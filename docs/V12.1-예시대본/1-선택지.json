@@ -1,0 +1,14 @@
+{
+  "title": "선택지 카드",
+  "episode": 211,
+  "seconds": 12,
+  "studioVersion": 10,
+  "seed": 21,
+  "lines": [
+    {"who": "부장", "text": "모찌 씨, 월요일엔/일찍 좀 나와요.", "emotion": "행복", "set": "office_day"},
+    {"who": "모찌", "text": "난 여기서…/이런 선택을 해버려.", "emotion": "기대",
+     "choice": {"options": ["6시에 일어난다", "알람을 끈다"], "pick": 0}},
+    {"who": "모찌", "text": "그리고… 이것도.", "emotion": "직장인 현타", "inner": true,
+     "choice": {"options": ["남아서 정리한다", {"text": "18:00 퇴근", "fill": 0.5}], "pick": 1, "at": 1.3}}
+  ]
+}

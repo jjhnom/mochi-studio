@@ -1,0 +1,59 @@
+{
+  "title": "제가 밤새 만들었습니다",
+  "episode": 9,
+  "direction": "report",
+  "seconds": 32,
+  "seed": 909,
+  "lines": [
+    {
+      "who": "박 과장",
+      "text": "부장님~ 이번 보고서,/제가 밤새 만들었습니다!",
+      "emotion": "기대",
+      "inner": false
+    },
+    {
+      "who": "부장",
+      "text": "오! 역시/박 과장이야!",
+      "emotion": "행복",
+      "inner": false
+    },
+    {
+      "who": "모찌",
+      "text": "저거…/{내} 보고서잖아.",
+      "emotion": "짜증",
+      "inner": true
+    },
+    {
+      "who": "콩이",
+      "text": "선배, 저거…/선배가 만든 거 아니에요?",
+      "emotion": "놀람",
+      "inner": false
+    },
+    {
+      "who": "부장",
+      "text": "근데 박 과장,/'상승'이 '상숭'이네?",
+      "emotion": "놀람",
+      "inner": false,
+      "spoken": "근데 박 과장, 상승이 상숭이네?"
+    },
+    {
+      "who": "박 과장",
+      "text": "아, 그게…/요즘 타자가 빨라서…",
+      "emotion": "당황",
+      "inner": false
+    },
+    {
+      "who": "모찌",
+      "text": "그 오타…/제가 맨날 내는 건데요.",
+      "emotion": "기대",
+      "inner": false
+    },
+    {
+      "who": "부장",
+      "text": "박 과장…/<다음엔 >{오타}<도 직접 내.>",
+      "emotion": "짜증",
+      "inner": false,
+      "punchline": true
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "title": "모찌의 선택",
+  "episode": 11,
+  "seconds": 45,
+  "studioVersion": 10,
+  "weightShift": true,
+  "seed": 1111,
+  "lines": [
+    {
+      "who": "모찌",
+      "text": "(금요일 밤 치킨…/완벽해.)",
+      "emotion": "행복",
+      "inner": true,
+      "set": "corner_store",
+      "spoken": "금요일 밤 치킨… 완벽해.",
+      "gap": 0.55
+    },
+    {
+      "who": "모찌",
+      "text": "(저 'ㅎㅎ'가/제일 무서워…)",
+      "emotion": "당황",
+      "inner": true,
+      "action": "phone",
+      "notify": "곰 부장/월요일에 일찍 좀 나오게ㅎㅎ",
+      "spoken": "저 ㅎㅎ가 제일 무서워.",
+      "gap": 0.4,
+      "framing": "bust"
+    },
+    {
+      "who": "모찌",
+      "text": "난 여기서…/이런 선택을 해버려.",
+      "emotion": "기대",
+      "speed": 0.9,
+      "choice": {
+        "options": [
+          "6시에 일어난다",
+          "알람을 끈다"
+        ],
+        "pick": 0,
+        "at": 3
+      },
+      "gap": 1.4
+    },
+    {
+      "who": "모찌",
+      "text": "다들 몇 시에/오셨어요?",
+      "emotion": "야근 피로",
+      "set": "office_day",
+      "clock": "07:00",
+      "gap": 0.55
+    },
+    {
+      "who": "콩이",
+      "text": "저는 경비 아저씨/출근도 봤어요!",
+      "emotion": "기대",
+      "gap": 0.35,
+      "framing": "bust"
+    },
+    {
+      "who": "부장",
+      "text": "자, 자율 출근 영상 찍죠./지금부터 열 시예요.",
+      "emotion": "행복",
+      "action": {
+        "type": "stick",
+        "text": "10:00"
+      },
+      "gap": 0.45
+    },
+    {
+      "who": "단비",
+      "text": "그 종이/정보 좀요.",
+      "emotion": "직장인 현타",
+      "framing": "clock",
+      "gap": 0.5
+    },
+    {
+      "who": "모찌",
+      "text": "안녕하세요!/오늘도 자율 출근입니다!",
+      "emotion": "억지 미소",
+      "newScene": true,
+      "gap": 0.35,
+      "framing": "bust"
+    },
+    {
+      "who": "부장",
+      "text": "컷. 너무 신났어요./출근이잖아요.",
+      "emotion": "짜증",
+      "gap": 0.4
+    },
+    {
+      "who": "모찌",
+      "text": "(…그렇다면.)",
+      "emotion": "직장인 현타",
+      "inner": true,
+      "choice": {
+        "options": [
+          "다시 웃으며 찍는다",
+          "영혼 없이 찍는다"
+        ],
+        "pick": 1,
+        "at": 1.2
+      },
+      "gap": 0.4
+    },
+    {
+      "who": "모찌",
+      "text": "…안녕하세요.",
+      "emotion": "야근 피로",
+      "speed": 0.85,
+      "gap": 0.55
+    },
+    {
+      "who": "부장",
+      "text": "완벽해요./이게 출근이죠.",
+      "emotion": "행복",
+      "gap": 0.45
+    },
+    {
+      "who": "부장",
+      "text": "자, 이제/일합시다.",
+      "emotion": "행복",
+      "newScene": true,
+      "gap": 0.4
+    },
+    {
+      "who": "모찌",
+      "text": "(남은 일은…/내일의 내가.)",
+      "emotion": "직장인 현타",
+      "inner": true,
+      "spoken": "남은 일은… 내일의 내가.",
+      "choice": {
+        "options": [
+          "남아서 정리한다",
+          {
+            "text": "18:00 종이",
+            "fill": 1.4
+          }
+        ],
+        "pick": 1,
+        "at": 2.1
+      },
+      "gap": 0.4
+    },
+    {
+      "who": "모찌",
+      "text": "난 여기서…/이런 선택을 해버려.",
+      "emotion": "기대",
+      "speed": 0.9,
+      "action": [
+        {
+          "type": "stick",
+          "text": "18:00"
+        },
+        {
+          "type": "exit"
+        }
+      ],
+      "gap": 0.55
+    },
+    {
+      "who": "부장",
+      "text": "…모찌 씨?",
+      "emotion": "당황"
+    },
+    {
+      "who": "부장",
+      "text": "(내일 봬요…/ㅎㅎ?)",
+      "emotion": "당황",
+      "inner": true,
+      "action": "phone",
+      "notify": "모찌/부장님, 내일 봬요ㅎㅎ",
+      "spoken": "내일 봬요… ㅎㅎ?",
+      "gap": 0.55,
+      "framing": "knee"
+    }
+  ]
+}

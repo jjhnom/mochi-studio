@@ -1,0 +1,15 @@
+{
+  "title": "시계 종이",
+  "episode": 212,
+  "seconds": 16,
+  "studioVersion": 10,
+  "seed": 22,
+  "lines": [
+    {"who": "부장", "text": "자, 지금부터/열 시예요.", "emotion": "행복", "set": "meeting_rain", "clock": "07:00",
+     "action": {"type": "stick", "text": "10:00"}},
+    {"who": "모찌", "text": "시계에… 종이를요?", "emotion": "놀람", "framing": "clock"},
+    {"who": "모찌", "text": "그럼 저도/한 장 붙일게요.", "emotion": "기대", "newScene": true,
+     "action": {"type": "stick", "text": "18:00"}},
+    {"who": "부장", "text": "모찌 씨…?", "emotion": "당황", "framing": "clock"}
+  ]
+}

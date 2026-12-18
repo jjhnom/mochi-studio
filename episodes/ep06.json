@@ -1,0 +1,58 @@
+{
+  "title": "마니또는 부장님",
+  "episode": 6,
+  "direction": "manitto",
+  "seconds": 32,
+  "seed": 606,
+  "lines": [
+    {
+      "who": "부장",
+      "text": "올해 마니또 뽑기는/내가 직접 준비했어!",
+      "emotion": "부장님 등장",
+      "inner": false
+    },
+    {
+      "who": "모찌",
+      "text": "하필… {부장님}이/나왔다.",
+      "emotion": "절망",
+      "inner": true
+    },
+    {
+      "who": "모찌",
+      "text": "부장님, 요즘/갖고 싶은 거 있으세요?",
+      "emotion": "억지 미소",
+      "inner": false
+    },
+    {
+      "who": "부장",
+      "text": "나? 비싼 건/필요 없어~",
+      "emotion": "폭소",
+      "inner": false
+    },
+    {
+      "who": "콩이",
+      "text": "어? 대리님도/부장님 뽑으셨어요?",
+      "emotion": "당황",
+      "inner": false
+    },
+    {
+      "who": "모찌",
+      "text": "콩이 씨도요?!",
+      "emotion": "놀람",
+      "inner": false
+    },
+    {
+      "who": "부장",
+      "text": "허허, 올해는/선물이 두 개네~",
+      "emotion": "서류",
+      "inner": false
+    },
+    {
+      "who": "모찌",
+      "text": "…뽑기 통에/{부장님} 이름만 있었네.",
+      "emotion": "직장인 현타",
+      "inner": true,
+      "punchline": true
+    }
+  ]
+}

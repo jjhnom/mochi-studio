@@ -1,0 +1,87 @@
+{
+ "_doc": "V11.7 bodyPosture: whole-body pose held through a line, per face emotion (emotions.json names). Channels 0..1: hang = arms down along the body, raise = arms up and out, cover = paws to cheeks, shrug = shoulders up, slump = spine and head fold forward, open = chest up, shift = weight on one leg. curl/spread replace the emotions.json values while bodyPosture is on. _gain scales by body type.",
+ "_gain": {
+  "mochi": 1,
+  "bear": 0.8,
+  "kongi": 1.15,
+  "turtle": 0.75,
+  "otter": 1.05,
+  "fox": 0.95
+ },
+ "기쁨": {
+  "raise": 0.75,
+  "open": 0.8,
+  "curl": 0.05,
+  "spread": 0.35
+ },
+ "설렘": {
+  "cover": 0.5,
+  "shrug": 0.35,
+  "open": 0.25,
+  "curl": 0.35,
+  "spread": 0
+ },
+ "당황": {
+  "raise": 0.55,
+  "shrug": 0.9,
+  "curl": 0.45,
+  "spread": 0.35
+ },
+ "불안": {
+  "shrug": 0.55,
+  "slump": 0.15,
+  "curl": 0.95,
+  "spread": 0.05
+ },
+ "분노": {
+  "hang": 1,
+  "open": 0.8,
+  "curl": 0.0,
+  "spread": 0.0
+ },
+ "억울함": {
+  "hang": 0.7,
+  "shift": 0.6,
+  "slump": 0.2,
+  "curl": 0.15,
+  "spread": 0.2
+ },
+ "실망": {
+  "hang": 1,
+  "slump": 0.85,
+  "curl": 0,
+  "spread": 0
+ },
+ "체념": {
+  "hang": 0.9,
+  "slump": 0.6,
+  "shift": 0.55,
+  "curl": 0,
+  "spread": 0
+ },
+ "슬픔": {
+  "hang": 0.9,
+  "slump": 1,
+  "curl": 0.1,
+  "spread": 0
+ },
+ "감동": {
+  "cover": 0.6,
+  "slump": 0.1,
+  "curl": 0.3,
+  "spread": 0
+ },
+ "안도": {
+  "hang": 0.75,
+  "slump": 0.25,
+  "curl": 0.1,
+  "spread": 0
+ },
+ "행복": {
+  "raise": 0.35,
+  "open": 0.7,
+  "shift": 0.35,
+  "curl": 0.15,
+  "spread": 0.3
+ }
+}

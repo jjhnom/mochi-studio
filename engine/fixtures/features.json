@@ -1,0 +1,242 @@
+{
+  "fps": 30,
+  "size": [
+    540,
+    960
+  ],
+  "shots": [
+    {
+      "id": "desk",
+      "start": 0,
+      "dur": 2.5,
+      "set": "office_night",
+      "camera": {
+        "keys": [
+          [
+            0,
+            {
+              "dist": 6.6,
+              "height": 1.79
+            }
+          ],
+          [
+            2.5,
+            {
+              "dist": 5.7,
+              "height": 1.66
+            }
+          ]
+        ]
+      },
+      "actors": [
+        {
+          "who": "mochi",
+          "keys": [
+            [
+              0,
+              {
+                "pose": "sit_desk",
+                "x": 0,
+                "z": 0,
+                "mood": -0.75,
+                "turn": 14,
+                "lookUp": -0.68
+              }
+            ],
+            [
+              1.35,
+              {
+                "pose": "slump"
+              }
+            ]
+          ]
+        }
+      ],
+      "props": [
+        {
+          "type": "desk",
+          "z": 0.75
+        },
+        {
+          "type": "papers",
+          "keys": [
+            [
+              0,
+              {
+                "n": 0,
+                "x": -0.77,
+                "y": 0.855,
+                "z": 0.72,
+                "scale": 0.76
+              }
+            ],
+            [
+              1.8,
+              {
+                "n": 13
+              }
+            ]
+          ]
+        }
+      ],
+      "texts": [
+        {
+          "style": "clock",
+          "t0": 0,
+          "t1": 2.5,
+          "text": "23:00"
+        }
+      ]
+    },
+    {
+      "id": "chicken",
+      "start": 2.5,
+      "dur": 2,
+      "transition": "whip",
+      "set": "office_dusk",
+      "actors": [],
+      "camera": {
+        "keys": [
+          [
+            0,
+            {
+              "height": 0.83,
+              "dist": 5.45
+            }
+          ]
+        ]
+      },
+      "props": [
+        {
+          "type": "chicken_bucket",
+          "x": -0.36,
+          "scale": 1.13
+        },
+        {
+          "type": "drumstick_walker",
+          "keys": [
+            [
+              0,
+              {
+                "x": -0.24,
+                "z": 0.74,
+                "scale": 0.94
+              }
+            ],
+            [
+              2,
+              {
+                "x": 0.74,
+                "scale": 1.31
+              }
+            ]
+          ]
+        }
+      ],
+      "fx": [
+        {
+          "type": "flash",
+          "t0": 0.3,
+          "t1": 0.53,
+          "keys": [
+            [
+              0.3,
+              {
+                "strength": 0.74
+              }
+            ],
+            [
+              0.52,
+              {
+                "strength": 0
+              }
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laugh",
+      "start": 4.5,
+      "dur": 2,
+      "set": "office_dusk",
+      "actors": [
+        {
+          "who": "mochi",
+          "keys": [
+            [
+              0,
+              {
+                "pose": "walk",
+                "move": 0,
+                "x": -1.2,
+                "z": 0
+              }
+            ],
+            [
+              1.1,
+              {
+                "move": 1.3,
+                "x": -0.8,
+                "pose": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "who": "bear",
+          "keys": [
+            [
+              0,
+              {
+                "x": 0,
+                "z": -1,
+                "pose": "laugh"
+              }
+            ]
+          ]
+        },
+        {
+          "who": "kongi",
+          "keys": [
+            [
+              0,
+              {
+                "x": 0.92,
+                "z": 1,
+                "pose": "walk",
+                "yaw": -15
+              }
+            ],
+            [
+              1.55,
+              {
+                "x": 0.7,
+                "z": 1.6,
+                "pose": "freeze"
+              }
+            ]
+          ]
+        }
+      ],
+      "camera": {
+        "keys": [
+          [
+            0,
+            {
+              "height": 1.9,
+              "dist": 11
+            }
+          ]
+        ]
+      },
+      "fx": [
+        {
+          "type": "tint",
+          "color": "#ffc48f",
+          "strength": 0.11
+        }
+      ]
+    }
+  ]
+}

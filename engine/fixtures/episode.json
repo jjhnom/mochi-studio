@@ -1,0 +1,262 @@
+{
+  "fps": 30,
+  "size": [
+    1080,
+    1920
+  ],
+  "seed": 52,
+  "shots": [
+    {
+      "id": "simple",
+      "start": 0,
+      "dur": 4,
+      "set": "office_dusk",
+      "camera": {
+        "keys": [
+          [
+            0,
+            {
+              "dist": 10.7,
+              "height": 1.94,
+              "x": 0
+            }
+          ],
+          [
+            1.92,
+            {
+              "dist": 10.35,
+              "height": 2.08
+            }
+          ],
+          [
+            2.45,
+            {
+              "dist": 10.4,
+              "height": 1.96
+            }
+          ],
+          [
+            4,
+            {
+              "dist": 10.46,
+              "height": 1.98
+            }
+          ]
+        ]
+      },
+      "actors": [
+        {
+          "who": "bear",
+          "keys": [
+            [
+              0,
+              {
+                "pose": "hold_papers",
+                "x": -0.68,
+                "z": -0.55,
+                "yaw": 13,
+                "turn": -5,
+                "mood": 0.35,
+                "gaze": 0.23,
+                "lookUp": -0.32,
+                "part": 0.03
+              }
+            ],
+            [
+              0.55,
+              {
+                "turn": 4,
+                "mood": 0.45
+              }
+            ],
+            [
+              1.22,
+              {
+                "turn": -4,
+                "mood": 0.41,
+                "gaze": 0.48
+              }
+            ],
+            [
+              1.75,
+              {
+                "turn": 3,
+                "mood": 0.89
+              }
+            ],
+            [
+              2.14,
+              {
+                "mood": 1,
+                "part": 0.58
+              }
+            ],
+            [
+              3.54,
+              {
+                "mood": 0.82,
+                "part": 0.43
+              }
+            ],
+            [
+              4,
+              {
+                "mood": 0.45,
+                "part": 0.1
+              }
+            ]
+          ]
+        },
+        {
+          "who": "kongi",
+          "keys": [
+            [
+              0,
+              {
+                "x": 0.8,
+                "z": 1.12,
+                "yaw": -10,
+                "turn": -12,
+                "lookUp": 0.51,
+                "gaze": -0.34,
+                "part": 0.02,
+                "mood": 0.22
+              }
+            ],
+            [
+              0.95,
+              {
+                "turn": -3,
+                "lookUp": 0.08,
+                "gaze": -0.49,
+                "mood": 0.03
+              }
+            ],
+            [
+              1.43,
+              {
+                "pose": "freeze",
+                "shock": 0.11,
+                "mood": -0.38,
+                "part": 0.015
+              }
+            ],
+            [
+              1.8,
+              {
+                "turn": -14,
+                "shock": 1,
+                "part": 0.86,
+                "gaze": -0.61,
+                "lookUp": 0.79,
+                "ears": 1
+              }
+            ],
+            [
+              2.53,
+              {
+                "turn": 6,
+                "gaze": -0.1,
+                "lookUp": 0.12,
+                "part": 0.63,
+                "mood": -0.9
+              }
+            ],
+            [
+              4,
+              {
+                "shock": 0.87,
+                "part": 0.52,
+                "turn": 2
+              }
+            ]
+          ]
+        }
+      ],
+      "texts": [
+        {
+          "t0": 0,
+          "t1": 4,
+          "style": "clock",
+          "text": "17:59:59"
+        },
+        {
+          "t0": 2.18,
+          "t1": 4,
+          "style": "caption",
+          "text": "{간단}… 하다고요?!"
+        }
+      ],
+      "fx": [
+        {
+          "type": "shake",
+          "keys": [
+            [
+              1.48,
+              {
+                "strength": 0
+              }
+            ],
+            [
+              1.67,
+              {
+                "strength": 0.45
+              }
+            ],
+            [
+              1.96,
+              {
+                "strength": 0
+              }
+            ]
+          ]
+        },
+        {
+          "type": "vignette",
+          "color": "#2c1438",
+          "keys": [
+            [
+              1.6,
+              {
+                "strength": 0
+              }
+            ],
+            [
+              2.3,
+              {
+                "strength": 0.52
+              }
+            ]
+          ]
+        }
+      ]
+    }
+  ],
+  "voices": [
+    {
+      "file": "bear.wav",
+      "start": 0.44,
+      "who": "bear",
+      "caption": "이거 {간단한} 건데~"
+    }
+  ],
+  "music": {
+    "file": "../../assets/audio/music.wav",
+    "gain": 0.36
+  },
+  "sfx": [
+    {
+      "file": "../../assets/sfx/whip.wav",
+      "t": 1.68,
+      "gain": 0.35
+    },
+    {
+      "file": "../../assets/sfx/tick.wav",
+      "t": 2.24
+    },
+    {
+      "file": "../../assets/sfx/tick.wav",
+      "t": 3.24
+    }
+  ]
+}
