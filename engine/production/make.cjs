@@ -9,15 +9,16 @@ async function main(input,...args){
  validate(s)
  const name='ep'+String(s.episode).padStart(2,'0')
  const root=path.join(__dirname,args.includes('--preview')?'../../cache/preview':'../../renders')
- const variant=args.includes('--retake')
- let dir=path.join(root,name+(variant?'-retake':''))
+ const variant=args.includes('--retake'),v14=args.includes('--v14')
+ const stem=name+(variant?'-retake':'')+(v14?'-v14':'')
+ let dir=path.join(root,stem)
  // --out: a separate test folder (V10 demos). Never inside the episode folders, never over another script's result.
  const outAt=args.indexOf('--out')
  if(outAt>=0){
   // Real paths, case-insensitive on Windows, checked before anything is written (production/outdir.cjs).
   dir=require('./outdir.cjs').outDir(args[outAt+1],path.resolve(__dirname,'../..'),s,read)
  }
- else for(let i=2;fs.existsSync(path.join(dir,'script.json'))&&JSON.stringify(read(path.join(dir,'script.json')))!==JSON.stringify(s);i++)dir=path.join(root,name+'-r'+i+(variant?'-retake':''))
+ else for(let i=2;fs.existsSync(path.join(dir,'script.json'))&&(v14||JSON.stringify(read(path.join(dir,'script.json')))!==JSON.stringify(s));i++)dir=path.join(root,v14?stem+'-r'+i:name+'-r'+i+(variant?'-retake':''))
  fs.mkdirSync(dir,{recursive:true})
  const out=n=>path.join(dir,n)
  save(out('script.json'),s)
@@ -36,6 +37,7 @@ async function main(input,...args){
  const initial=sighs(direct(s,s.lines.map(l=>({...l,duration:2.5}))))
  let {ep,takes}=plan(initial)
  if(String(initial)!==String(sighs(ep)))({ep,takes}=plan(sighs(ep)))
+ if(v14)require('../v14/dialogue.cjs').prepare(ep)
  save(out('takes.json'),takes)
  if(args.includes('--preview'))ep.size=[360,640]
  for(const f of new Set(ep.sfx.map(a=>a.file))){
@@ -50,8 +52,9 @@ async function main(input,...args){
  console.log(name,dur,'seconds',dir)
  if(Math.abs(dur-s.seconds)>.03)console.warn('대사 길이와 여백에 맞춰 재생 시간을 조정했습니다.')
  if(args.includes('--plan'))return
- run(process.execPath,[path.join(__dirname,'../render.cjs'),out(name+'.json'),out(name+'.mp4')])
+ run(process.execPath,[path.join(__dirname,'../render.cjs'),out(name+'.json'),out(name+'.mp4'),...(v14?['--v14']:[])])
+ if(v14)require('../v14/check.cjs').check(out(name+'.json'),out(name))
  await require('./review.cjs')(dir,name)
- if(ep.studio)await require('./review10.cjs')(dir,name)
+ if(ep.studio)await require('./review10.cjs')(dir,name,{v14})
 }
 main(...process.argv.slice(2)).catch(e=>{console.error(e.message);process.exitCode=1})

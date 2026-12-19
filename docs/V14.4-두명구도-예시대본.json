@@ -1,0 +1,76 @@
+{
+  "title": "점심 메뉴 회의",
+  "episode": 103,
+  "seconds": 26,
+  "studioVersion": 10,
+  "seed": 13,
+  "lines": [
+    {
+      "who": "상무",
+      "text": "자, 오늘 점심은/뭘로 할까요?",
+      "emotion": "기대",
+      "set": "office_day",
+      "with": "박 과장",
+      "framing": "pair"
+    },
+    {
+      "who": "박 과장",
+      "text": "당연히/파스타죠!",
+      "emotion": "행복",
+      "with": "상무",
+      "framing": "pair"
+    },
+    {
+      "who": "단비",
+      "text": "저는/국밥이요.",
+      "set": "office_day",
+      "newScene": true,
+      "with": "콩이",
+      "framing": "pair"
+    },
+    {
+      "who": "콩이",
+      "text": "떡볶이!/떡볶이 먹어요!",
+      "emotion": "기대",
+      "with": "단비",
+      "framing": "pair"
+    },
+    {
+      "who": "모찌",
+      "text": "(제발… 치킨…)",
+      "emotion": "기대",
+      "inner": true,
+      "set": "office_day",
+      "newScene": true,
+      "with": "상무",
+      "framing": "pair"
+    },
+    {
+      "who": "상무",
+      "text": "그럼 공평하게/모찌 씨가 골라요.",
+      "emotion": "행복",
+      "with": "모찌",
+      "framing": "pair"
+    },
+    {
+      "who": "모찌",
+      "text": "치, 치킨이요!",
+      "emotion": "놀람",
+      "set": "office_day",
+      "newScene": true,
+      "with": "부장",
+      "framing": "pair"
+    },
+    {
+      "who": "부장",
+      "text": "사실 이미/치킨 시켰어요.",
+      "emotion": "폭소",
+      "with": "모찌",
+      "framing": "pair"
+    }
+  ],
+  "weightShift": true,
+  "secondaryMotion": true,
+  "gazeActing": true,
+  "reaction": false
+}

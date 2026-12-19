@@ -312,11 +312,12 @@ export function sample(keys,t){
  if(j<=0)return [...keys[j===0?0:keys.length-1]]
  let a=keys[j-1],b=keys[j],u=clamp((t-a[0])/(b[0]-a[0]))
  return a.map((v,i)=>v+(b[i]-v)*(i<2?u:u*u*(3-2*u)))}
-export function createStage(canvas){
+export function createStage(canvas,castFactory){
  const renderer=new T.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true})
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(35,9/16,.03,60)
  const room=new T.Scene();office(room)
  const shoot=environment(scene,room,camera,renderer)
+ const replacement=castFactory?.(scene,renderer,camera)
  const pool=new Map(),props=propPool(scene)
  let commute
  function spawn(who,plush,compact,doll,soft,detail){
@@ -348,7 +349,10 @@ export function createStage(canvas){
  if((winter||puffer)&&!commute)commute=commuteRig(scene)
  if(commute)commute.reset()
  const night=sceneData.set==='office_night'
- const ensemble=(sceneData.actors||[sceneData]).filter(a=>!a.offscreen)
+ // In V14 a reaction insert changes framing, not the ongoing pose of the
+ // speaker. Solve the full cast before taking the singles out of the shot.
+ const dialogue=replacement&&sceneData.camera?.director?.dialogueCast
+ const ensemble=(sceneData.actors||[sceneData]).filter(a=>dialogue||!a.offscreen)
  for(const p of pool.values())p.container.visible=false
  let cx=0,cz=0,cy=1.59,distance=6.8,height=1.62
  const sceneClock=t
@@ -628,6 +632,7 @@ export function createStage(canvas){
  cy=ensemble.length===1?1.59+.13*shock:1.65
  height=focus;distance=project.rig?.dist??(cam+.46+1.84*shock)
  }
+ if(dialogue>2)for(const rec of posed.values())rec.dialogueTurn=true
  interactions.frame(sceneData,posed)
  if(window.inspectArms)for(const [who,{m,actor}] of posed){
   const fold=(actor.beat?.fold??0)>0
@@ -635,12 +640,17 @@ export function createStage(canvas){
   m.body.updateWorldMatrix(true,true)
   window.inspectArms(who,armClearance(m,fold,dolls[who]))
  }
+ if(dialogue)for(const [who,{actor}] of posed)if(actor.offscreen){
+  pool.get(who+sceneData.design).container.visible=false
+  posed.delete(who)
+ }
  // V11.8 motion review: the final pose, after hand contact (give, eat) has moved the arms.
  if(window.inspectMotion){scene.updateMatrixWorld();for(const [who,{m}] of posed)window.inspectMotion(who,motionOf(m))}
  props(sceneData.props||[],t)
  story.update(sceneData.storySet,t)
  locationAudit=null
  const camData=sceneData.camera
+ if(replacement&&camData?.director)replacement.frame(camData)
  const meter=camData?.director?compose(camData,posed,interactions):null
  // Lens (V10.3 group shot); every other shot keeps the 35-degree lens.
  const fov=camData?.fov??35
@@ -666,7 +676,13 @@ export function createStage(canvas){
  propCamera.inspect(scene,camera,interactions,insert,selection)
  if(window.inspectLocation&&sceneData.storySet)locationAudit=story.inspect(sceneData.storySet,camera,posed,setFaceSamples(posed))
  if(winter)sceneData.sign=commute.sign(camera,sceneData.set)
- shoot(width,t,cx,cz,sceneData.warmth??.92,night,sceneData.props||[],sceneData.cinema?camData:null,sceneData.set,sceneData.conference?{...sceneData.environment,conference:true,presentation:!!sceneData.conference.presentation}:sceneData.environment,()=>furLight(sceneData.furLight))
+ const restore=replacement?.pose(posed,sceneData,t)
+ try{
+  shoot(width,t,cx,cz,sceneData.warmth??.92,night,sceneData.props||[],sceneData.cinema?camData:null,sceneData.set,sceneData.conference?{...sceneData.environment,conference:true,presentation:!!sceneData.conference.presentation}:sceneData.environment,()=>{
+   furLight(sceneData.furLight)
+   replacement?.light()
+  })
+ }finally{restore?.()}
  if(sceneData.safeCaptions){
   let bottom=0
   for(const {container,m} of pool.values())if(container.visible){

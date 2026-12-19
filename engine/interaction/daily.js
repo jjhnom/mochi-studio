@@ -94,7 +94,16 @@ export function playDaily(jobs,api){
    pose(m,k,goal,carry,[-.40,-s*.24,.27,-1.4])
    reachError=palm(m,k).distanceTo(goal)
    touched.add(a.who)
-   if(!active)continue
+   if(!active){
+    // The hand continues through the entry/exit ease while the phone is hidden.
+    const rotation=m.root.getWorldQuaternion(new T.Quaternion())
+     .multiply(new T.Quaternion().setFromAxisAngle(V(0,1,0),s*(.16+.29*lift)))
+     .multiply(new T.Quaternion().setFromAxisAngle(V(1,0,0),.67-.26*lift))
+    const normal=V(s,0,0).applyQuaternion(rotation)
+    const edge=palm(m,k).clone().addScaledVector(normal,-plan.palmOffset('grasp',extent(m,k,normal)))
+    a.phoneTransition={side:s,rotation,normal,edge,carry}
+    continue
+   }
   }
   const record={type:it.type,u:r(u),contacts:[]}
   ;(log.actions??={})[key]=record
@@ -146,6 +155,7 @@ export function playDaily(jobs,api){
     const screen=daily.ramp((u-.11)/.14)*daily.ramp((1-u)/.16)
     item.set(screen)
     a.phoneGaze={point:point(o,0,.07,-.024),weight:eyes}
+    a.contactPhone={side:s,edge:point(o,...edge.toArray()),normal,rotation:o.quaternion.clone()}
     mark('phone',point(o,...edge.toArray()).addScaledVector(normal,gripDepth).distanceTo(c),true,a,k)
     record.screen=r(screen)
     record.reachError=r(reachError)

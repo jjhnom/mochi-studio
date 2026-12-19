@@ -24,8 +24,9 @@ const FOCUS_DIOPTERS=.03
 const LOUDNESS={lufs:-16,tolerance:.6,peakDbfs:-1}
 // Is a face point on the picture (whole 9:16 frame; a small edge margin so a nose touching the border counts as cut)?
 const onFrame=p=>p.front&&p.x>=.01&&p.x<=.99&&p.y>=.01&&p.y<=.99
-async function review10(dir,name,{size=[540,960]}={}){
+async function review10(dir,name,{size=[540,960],v14=false,capture=null}={}){
  const base=path.resolve(dir,name),ep=read(base+'.json'),takes=read(path.resolve(dir,'takes.json'))
+ if(v14)require('../v14/dialogue.cjs').prepare(ep)
  const plan=compile(ep),{voices}=mix(ep,dir,plan.count)
  const propsEnabled=plan.shots.some(s=>s.propCamera)
  plan.size=size
@@ -82,13 +83,18 @@ async function review10(dir,name,{size=[540,960]}={}){
  try{
   const page=await browser.newPage()
   page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
-  await page.addScriptTag({content:require('esbuild').buildSync({entryPoints:[path.resolve(__dirname,'../episode.js')],bundle:true,write:false,loader:{'.png':'dataurl'}}).outputFiles[0].text})
+  await page.addScriptTag({content:require('esbuild').buildSync({entryPoints:[path.resolve(__dirname,v14?'../v14/entry.js':'../episode.js')],bundle:true,write:false,loader:{'.png':'dataurl'}}).outputFiles[0].text})
   await page.evaluate(([p,v])=>{window.inspectInteraction=x=>window.act=x;window.inspectCamera=x=>window.cam=x;window.inspectLens=x=>window.lens=x;window.inspectClock=x=>window.clock=x;window.inspectArms=(who,data)=>{window.arms[who]=data};if(p.shots.some(s=>s.propCamera))window.inspectProps=x=>window.props=x;if(p.shots.some(s=>s.storySet))window.inspectLocation=x=>window.story=x;return window.setup(p,v)},[plan,voices])
   const draw=(f,crowd=false)=>page.evaluate(([i,c,measure])=>{window.arms={};window.rig={};window.inspectRig=measure?(who,r)=>window.rig[who]=r:undefined;window.act=null;window.cam=null;window.lens=null;window.props=null;window.story=null;window.crowd=null;window.clock=null;window.inspectCrowd=c?x=>window.crowd=x:undefined
-   const img=window.frame(i);return {img,arms:window.arms,rig:window.rig,act:window.act?.actions??null,log:window.act,cam:window.cam,lens:window.lens,props:window.props,story:window.story,crowd:window.crowd,clock:window.clock}},[f,crowd,motionFrames.has(f)])
-  for(const f of wanted){
+   const img=window.frame(i);return {img,cast:window.v14Report,arms:window.arms,rig:window.rig,act:window.act?.actions??null,log:window.act,cam:window.cam,lens:window.lens,props:window.props,story:window.story,crowd:window.crowd,clock:window.clock}},[f,crowd,motionFrames.has(f)])
+  // An optional preview sink consumes the actual full-rate render. Keep the
+  // same diagnostic frames and the independent reverse-order seek below.
+  const measured=new Set(wanted)
+  for(const f of capture?Array.from({length:plan.count},(_,i)=>i):wanted){
    const r=await draw(f,crowdFrames.has(f))
    if(errors.length)throw Error(errors.join(' ').slice(0,800))
+   if(capture)await capture.frame(f,r.img,r.cast)
+   if(!measured.has(f))continue
    rows.set(f,r)
    if(lines.some(x=>x.f===f)||actionPicks.includes(f))images.set(f,r.img)
    if(gazeShots.length&&r.log?.look&&Object.values(r.log.look).some(x=>x.gaze))gazeLogs[f]={look:r.log.look}
@@ -98,6 +104,7 @@ async function review10(dir,name,{size=[540,960]}={}){
   var seek=[]
   for(const f of [...images.keys()].reverse())seek.push({f,same:(await draw(f)).img===images.get(f)})
  }finally{await browser.close()}
+ if(capture)await capture.finish()
  // Camera rows: what was intended (plan reason, director sample) apart from what the picture shows (lens survey).
  const runs=Object.entries(ep.locomotion??{}).map(([name,tr])=>{
   const b=locomotion.plan({...tr,name,frames:plan.count}),fr=b.frames

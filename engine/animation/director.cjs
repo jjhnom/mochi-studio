@@ -54,7 +54,7 @@ function plan(ep,shots,position){
 function sample(d,t,time){
  if(d.cut&&Math.round(time*30)>=Math.round(d.cut.start*30)&&Math.round(time*30)<Math.round(d.cut.end*30)){
   const who=d.cut.who
-  return {mode:'reaction',subject:who,partner:d.subject,side:d.side,axis:d.axis?-d.axis:undefined,...d.cut.orbit!=null?{orbit:d.cut.orbit}:{},focus:who,check:[who],manual:[],face:d.face,stance:d.stance,...d.cut.push!=null?{push:d.cut.push}:{},...d.cut.distScale!=null?{distScale:d.cut.distScale}:{},cut:true,progress:smooth((time-d.cut.start)/(d.cut.ease??.24))}
+  return {mode:'reaction',subject:who,partner:d.subject,side:d.side,axis:d.axis?-d.axis:undefined,...d.cut.orbit!=null?{orbit:d.cut.orbit}:{},focus:who,check:[who],manual:[],face:d.face,stance:d.stance,...d.cut.push!=null?{push:d.cut.push}:{},...d.cut.distScale!=null?{distScale:d.cut.distScale}:{},...d.dialogueCast?{dialogueCast:d.dialogueCast}:{},cut:true,progress:smooth((time-d.cut.start)/(d.cut.ease??.24))}
  }
  // V11.6 moments cuts carry their own push-in time (cut.ease); others keep 0.24 s.
  // A reaction pushes in fast (0.36 s); the V10 planner (face) eases it over 0.8 s so a cut does not start with a lurch.

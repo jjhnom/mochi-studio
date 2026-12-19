@@ -295,7 +295,7 @@ function block(ctx,layer,t){
  ctx.font=font(size)
  size*=Math.min(1,885/Math.max(1,...lines.map(width)))
  ctx.font=font(size);ctx.textBaseline='middle';ctx.lineJoin='round'
- const step=size*1.34,y=caption?(layer.y??1590):clock?206:380
+ const step=size*1.34,y=caption?(layer.y??1590):clock?206:(layer.titleY??380)
  const h=lines.length*step+66,w=Math.max(...lines.map(width))+108
  if(!clock){
 
@@ -316,11 +316,11 @@ function block(ctx,layer,t){
  if(caption)return {left:(540-w/2)/1080,right:(540+w/2)/1080,top:(y-h/2)/1920,bottom:(y+h/2)/1920}
 }
 const layer=()=>document.createElement('canvas')
-window.setup=async(plan,voices)=>{
+window.setup=async(plan,voices,castFactory)=>{
  await backdropReady;await document.fonts.ready
  const [w,h]=plan.size,stage=layer(),output=layer(),prev=layer()
  for(const c of [output,prev]){c.width=w;c.height=h}
- const ctx=output.getContext('2d',{alpha:false}),old=prev.getContext('2d'),draw=createStage(stage)
+ const ctx=output.getContext('2d',{alpha:false}),old=prev.getContext('2d'),draw=createStage(stage,castFactory)
 
  const inserts=new Map(plan.shots.filter(s=>s.propCamera).map(s=>[s.id,propCamera.windowFor(s,voices)]))
  const choices=new Map()
@@ -352,12 +352,13 @@ window.setup=async(plan,voices)=>{
    }
    choices.set(shot.id,selection)
   }
-  const chin=draw(t,project,w,insert,insert?choices.get(shot.id):null)
+  const custom=castFactory?.shot?.(shot,f,voices,w,h)
+  const chin=custom?custom.chin:draw(t,project,w,insert,insert?choices.get(shot.id):null)
   if(window.inspectInteraction)window.inspectInteraction(draw.inspectInteraction())
   if(window.inspectSign)window.inspectSign(project.sign)
   const jitter=fx.find(e=>e.type==='shake')?.strength??0
   const pad=w*.04*Math.max(0,jitter)
-  c.drawImage(stage,pad*(Math.sin(f*7.34)-1),pad*(Math.cos(f*2.38)-1),w+2*pad,h+2*pad)
+  c.drawImage(custom?.canvas??stage,pad*(Math.sin(f*7.34)-1),pad*(Math.cos(f*2.38)-1),w+2*pad,h+2*pad)
   c.save();c.scale(w/1080,h/1920)
   for(const e of fx){
    if(e.type==='shake')continue
@@ -380,7 +381,7 @@ window.setup=async(plan,voices)=>{
    c.globalAlpha=1
   }
   const captions=layers.filter(l=>l.style==='caption')
-  for(const l of layers)if(l.style!=='caption')block(c,l,t)
+  for(const l of layers)if(l.style!=='caption')block(c,castFactory&&l.style==='title'?{titleY:221,...l}:l,t)
   const caption=captions.length?block(c,{style:'caption',y:chin?Math.min(1700,Math.max(1590,Math.ceil((chin+154)/10)*10)):1590,text:captions.map(l=>l.text).join('/')}):null
   if(window.inspectLocation){
    const info=draw.inspectLocation()

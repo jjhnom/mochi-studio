@@ -118,6 +118,7 @@ export function workAtDesk(config,cast,{prop,grip,pose,palm,extent,touched,log,t
   // Ease pressure on the rounded edge while the phone pivots in the paw.
   const relief=pick ? .004*Math.sin(Math.PI*p.call.lift) : undefined
   const {gap,error,centre,ext}=grip(m,k,{p:target,n,relief,grip:'support',rest:[-.87,-s*1.28,1.08,-1.44]},path?.reach??1,false,true)
+  if(!pick)(rec.contactDesk??=[])[k]={target:target.clone(),hit,travel}
   row.hands.push({side:s,atMouse:travel===1&&!pick,pressed:hit===1||travel===1&&p.click===1,
    gap,error,clearance:centre.y-(pick?extent(m,k,UP):ext)-config.top,angles:[arm.rotation.x,arm.rotation.y,arm.rotation.z,elbow.rotation.x]})
  }

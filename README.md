@@ -2,6 +2,19 @@
 
 [작품 목록](index.html) · [제작 가이드](docs/사용법.md) · [V11.2 시선 예시](docs/V11.2-예시대본.json) · [V11.2 다인 예시](docs/V11.2-다인-예시대본.json) · [V11.1 잔동작 예시](docs/V11.1-예시대본.json) · [V11.0 체형별 급정거 예시](docs/V11.0-예시대본.json) · [배경 비교](assets/locations/mochi.jpg) · [편집기](engine/MochiStudio.html)
 
+## V14.5 캐릭터 작업
+
+[제작 가이드](docs/V14.5-제작가이드.md) · [인수인계](docs/인수인계.md) · [캐릭터 소스](engine/v14) · [여섯 명 예시 대본](docs/V11.2-다인-예시대본.json)
+
+아래 설치 절차에서 `npm --prefix engine ci`를 마치면 Node.js와 Chrome만으로 다음 검사를 실행할 수 있습니다.
+
+```powershell
+npm --prefix engine run test:v14
+node engine/examples/v145/portrait.cjs
+```
+
+두 번째 명령은 `engine/test_out/v145-portraits/`에 여섯 캐릭터의 얼굴을 같은 조명으로 그립니다. 다시 실행할 때는 명령 끝에 새 출력 폴더를 지정하세요. 대본 제작과 영상 렌더에는 `--v14`를 사용합니다. 기존 편집기는 이전 모델을 표시합니다.
+
 ## 소스 저장소에서 시작하기
 
 Windows에서 Node.js 22, Chrome, Python 3.13을 준비한 뒤 저장소 루트에서 실행합니다.

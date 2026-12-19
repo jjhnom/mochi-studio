@@ -183,6 +183,7 @@ export function createInteractions(scene){
    arm.updateMatrixWorld(true)
   }
   const c=palm(m,k),ext=extent(m,k,attach.n),end=attach.p.clone().addScaledVector(attach.n,offset(ext))
+  if(w>0)m.side[k].contact={weight:w,normal:attach.n.clone(),point:attach.p.clone(),grip:attach.grip}
   return {centre:c,ext,error:c.distanceTo(end),gap:c.clone().sub(attach.p).dot(attach.n)-ext}
  }
  function attachOf(type,root,name){
@@ -225,6 +226,7 @@ export function createInteractions(scene){
 
  // ------------------------------------------------------------ frame
  function frame(sceneData,cast){
+  for(const {m} of cast.values())for(const side of m.side)side.contact=null
   for(const p of props.values())p.root.visible=false
   for(const t of tears.values())t.group.visible=false
   for(const {m} of cast.values())if(m.cheeks?.side){m.cheeks.side.value=0;m.cheeks.jaw.value=0}
@@ -337,17 +339,20 @@ export function createInteractions(scene){
     const transition=it.automatic&&actor.actionTransition
     const headWeight=(1-(rec.phoneFocus?.head??0))*(transition?.lookHead??1)
     const torsoWeight=(1-(rec.phoneFocus?.torso??0))*(transition?.lookBody??1)
-    const torso=actor.manualTurn?0:free*torsoWeight*clamp(.30*(bodyGoal?.yaw??0),-.35,.35)
+    const wide=rec.dialogueTurn&&it.automatic&&!actor.manualTurn&&!actor.manualGaze&&free>.99
+    const reach=wide?.55:.35
+    const torso=actor.manualTurn?0:free*torsoWeight*clamp((wide?.38:.30)*(bodyGoal?.yaw??0),-reach,reach)
     m.body.rotation.y+=torso;m.head.updateWorldMatrix(true,false)
     const forward=V(0,0,1).applyQuaternion(m.head.getWorldQuaternion(new T.Quaternion())).applyQuaternion(inv)
     const baseYaw=atan2(forward.x,forward.z),basePitch=atan2(forward.y,hypot(forward.x,forward.z))
     const delta=(headGoal?.yaw??baseYaw)-baseYaw
     const hold=actor.manualTurn||!blend.head.weights.some(x=>x.target!=null)
     const prop=blend.head.weights.some(x=>typeof x.target==='string'&&!cast.has(x.target)&&x.w>.05)
-    const hy=hold?0:headWeight*clamp(.88*atan2(sin(delta),cos(delta)),-.66,.66)
+    const yawLimit=wide?.88:.66
+    const hy=hold?0:headWeight*clamp((wide?.945:.88)*atan2(sin(delta),cos(delta)),-yawLimit,yawLimit)
     const hp=hold?0:headWeight*clamp((prop?.94:.80)*((headGoal?.pitch??basePitch)-basePitch),prop?-.86:-.47,.28)
     m.head.rotation.y+=hy;m.head.rotation.x-=hp
-    turned.push({it,rec,m,torso,hy,hp,blend,modern,s:1});touched.add(it.who)
+    turned.push({it,rec,m,torso,hy,hp,blend,modern,wide,s:1});touched.add(it.who)
     continue
    }
    const dir=target=>{
@@ -365,6 +370,26 @@ export function createInteractions(scene){
    const head=at('head'),hy=clamp(.8*(head[0]-torso),-.62,.62),hp=clamp(.55*head[1],-.45,.2)
    m.body.rotation.y+=torso;m.head.rotation.y+=hy;m.head.rotation.x-=hp
    turned.push({it,rec,m,torso,hy,hp,eye:at('eyes'),s:1});touched.add(it.who)
+  }
+  // Re-aim from the settled partner's eye plane. A tall neighbour can move
+  // that target a full eye width by turning. Compute simultaneously, before
+  // the normal clearance solver, and retain the head/eye timing difference.
+  const corrections=[]
+  for(const a of turned)if(a.wide){
+   const {m,blend}=a
+   if(!blend.head.weights.every(w=>cast.has(w.target)))continue
+   const goal=gazeDirection(m,blend.head,w=>eyeAnchor(cast.get(w).m),'head')
+   if(!goal)continue
+   const v=goal.point.clone().sub(m.head.getWorldPosition(V())).transformDirection(m.head.parent.matrixWorld.clone().invert())
+   const yaw=atan2(v.x,hypot(v.y,v.z)*Math.sign(v.z||1))
+   const pitch=atan2(v.y,v.z)
+   const delta=yaw-m.head.rotation.y
+   const dy=clamp(atan2(sin(delta),cos(delta))*.78,-.18,.18)
+   const dp=clamp((pitch+m.head.rotation.x)*.86,-.23,.23)
+   corrections.push({a,dy,dp})
+  }
+  for(const {a,dy,dp} of corrections){
+   a.hy+=dy;a.hp+=dp;a.m.head.rotation.y+=dy;a.m.head.rotation.x-=dp
   }
   // Heads keep clear of the other actor (head and body) on the real meshes: when a turned head comes closer than
   // HEAD_GAP, the head turns of both (only the part the look added) are scaled back together, as little as needed
