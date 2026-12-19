@@ -1,0 +1,23 @@
+{
+ "episode":13,"title":"월급이 들어왔다","seconds":57,"seed":130425,
+ "lines":[
+  {"who":"모찌","inner":true,"emotion":"행복","text":"드디어 월급 들어왔다!"},
+  {"who":"모찌","inner":true,"emotion":"기대","text":"이번 달은 진짜/아껴 써야지."},
+  {"who":"모찌","inner":true,"emotion":"행복","text":"일단 백만 원은/적금부터 넣고…","spoken":"일단 백만 원은 적금부터 넣고."},
+  {"who":"모찌","inner":true,"emotion":"당황","text":"잠깐만. 나 아직/아무것도 안 샀는데?"},
+  {"who":"모찌","inner":true,"emotion":"직장인 현타","text":"아… 지난달에 샀지.","spoken":"아, 지난달에 샀지."},
+  {"who":"모찌","inner":true,"emotion":"억지 미소","text":"그래. 집은 있어야지."},
+  {"who":"모찌","inner":true,"emotion":"직장인 현타","text":"보험료까지…","spoken":"보험료까지."},
+  {"who":"모찌","inner":true,"emotion":"기대","text":"그래도 육만 원짜리/운동화는 사겠다."},
+  {"who":"모찌","inner":true,"emotion":"당황","text":"통신비?"},
+  {"who":"모찌","inner":true,"emotion":"야근 피로","text":"삼천이백 원…","spoken":"삼천이백 원.","speed":0.88},
+  {"who":"모찌","inner":true,"emotion":"직장인 현타","text":"내 월급은 나보다/먼저 퇴근하네."},
+  {"who":"콩이","emotion":"기대","text":"모찌 언니!"},
+  {"who":"콩이","emotion":"행복","text":"오늘 월급날이잖아요!"},
+  {"who":"콩이","emotion":"기대","text":"커피 사 주세요!"},
+  {"who":"모찌","inner":true,"emotion":"당황","text":"제일 싼 게…/한 잔에 천칠백 원?","spoken":"제일 싼 게, 한 잔에 천칠백 원?"},
+  {"who":"모찌","inner":true,"emotion":"절망","text":"이백 원이 모자라."},
+  {"who":"모찌","emotion":"억지 미소","text":"콩아."},
+  {"who":"모찌","emotion":"기대","text":"얼음물은 어때?","speed":0.92}
+ ]
+}

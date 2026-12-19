@@ -2,6 +2,12 @@
 
 [작품 목록](index.html) · [제작 가이드](docs/사용법.md) · [V11.2 시선 예시](docs/V11.2-예시대본.json) · [V11.2 다인 예시](docs/V11.2-다인-예시대본.json) · [V11.1 잔동작 예시](docs/V11.1-예시대본.json) · [V11.0 체형별 급정거 예시](docs/V11.0-예시대본.json) · [배경 비교](assets/locations/mochi.jpg) · [편집기](engine/MochiStudio.html)
 
+## 새 에피소드 제작
+
+[EP.11 v2 제작 기준](docs/에피소드-제작기준.md)과 [회차 작업표](docs/에피소드-작업표.md)에서 시작합니다. 대본과 더빙을 기준으로 배우의 외형을 고정하고, 장면별 영상 클립을 편집합니다. 정밀한 소품 동작은 Three.js로 보완하고 자막과 효과음은 편집할 때 맞춥니다.
+
+[EP.13 ComfyUI 제작 패키지와 새 PC 인수인계](handoff/ep13/README.md)
+
 ## V14.5 캐릭터 작업
 
 [제작 가이드](docs/V14.5-제작가이드.md) · [인수인계](docs/인수인계.md) · [캐릭터 소스](engine/v14) · [여섯 명 예시 대본](docs/V11.2-다인-예시대본.json)
@@ -13,7 +19,7 @@ npm --prefix engine run test:v14
 node engine/examples/v145/portrait.cjs
 ```
 
-두 번째 명령은 `engine/test_out/v145-portraits/`에 여섯 캐릭터의 얼굴을 같은 조명으로 그립니다. 다시 실행할 때는 명령 끝에 새 출력 폴더를 지정하세요. 대본 제작과 영상 렌더에는 `--v14`를 사용합니다. 기존 편집기는 이전 모델을 표시합니다.
+두 번째 명령은 `engine/test_out/v145-portraits/`에 여섯 캐릭터의 얼굴을 같은 조명으로 그립니다. 다시 실행할 때는 명령 끝에 새 출력 폴더를 지정하세요. V14.5 모델을 직접 렌더링할 때는 `--v14`를 사용합니다. 기존 편집기는 이전 모델을 표시합니다.
 
 ## 소스 저장소에서 시작하기
 
@@ -54,7 +60,11 @@ npm --prefix engine test
 
 ## 다음 편 만들기
 
-새 대본을 episodes/ep10.json에 저장하고 episode를 10으로 설정한다. 대본 최상위에 "studioVersion": 10을 넣으면 V10 통합 제작 엔진이 장소·조명·카메라·초점·연기·손 동작까지 자동으로 정한다(값과 결과물은 [사용법](docs/사용법.md)의 V10.0 참고). 넣지 않으면 기존과 같은 결과가 나온다. 일반 대본에서는 direction을 생략하고 장면별 set을 지정할 수 있다. 전용 연출이 필요할 때만 engine/production/direct.cjs에 새 모듈을 연결한다.
+[제작 기준](docs/에피소드-제작기준.md)에 따라 다음 회차 번호를 확인한 뒤 `episodes/`에 새 대본을 만든다. 캐릭터별 기준 화면, 음성, 실제 사용할 영상 클립과 보완할 장면을 정한다.
+
+### 엔진 제작 명령 예시
+
+아래는 엔진으로 장면을 제작할 때의 예시다. 10은 예시 번호이며 기존 `episodes/ep10.json`은 보존한다. 대본 최상위에 "studioVersion": 10을 넣으면 V10 통합 제작 엔진이 장소·조명·카메라·초점·연기·손 동작까지 자동으로 정한다(값과 결과물은 [사용법](docs/사용법.md)의 V10.0 참고). 넣지 않으면 기존과 같은 결과가 나온다. 일반 대본에서는 direction을 생략하고 장면별 set을 지정할 수 있다. 전용 연출이 필요할 때만 engine/production/direct.cjs에 새 모듈을 연결한다.
 
 ```powershell
 node tools/studio.cjs plan 10
